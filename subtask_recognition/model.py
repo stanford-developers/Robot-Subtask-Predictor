@@ -17,7 +17,7 @@ def load_image_encoder(device):
 
 
 class TemporalSubtaskClassifier(nn.Module):
-    def __init__(self, input_size=1536, hidden_size=128, num_layers=1, num_classes=4, dropout=0.2):
+    def __init__(self, input_size=1536, hidden_size=128, num_layers=1, num_classes=3, dropout=0.2):
         super().__init__()
         self.normalization = nn.LayerNorm(input_size)
         self.gru = nn.GRU(input_size=input_size, hidden_size=hidden_size, num_layers=num_layers,

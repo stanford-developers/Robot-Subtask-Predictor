@@ -9,6 +9,8 @@ from .data import CLASS_NAMES
 
 def preview_window(dataset, episode_id, end_frame, window_frames):
     episode = dataset.episodes[episode_id]
+    if not 0 <= episode.labels[end_frame] < len(CLASS_NAMES):
+        raise ValueError("Choose a preview endpoint labeled with an active subtask")
     frames = np.maximum(end_frame + np.array([-(window_frames - 1), -(window_frames // 2), 0]), 0)
     fig, axes = plt.subplots(3, 3, figsize=(10, 9))
     for camera, path in enumerate(episode.video_paths):

@@ -19,8 +19,9 @@ CLASS_NAMES = (
     "pick up the mug from the cabinet",
     "place the mug under the coffee machine dispenser",
     "press the start button on the coffee machine",
-    "task complete",
 )
+EXCLUDED_SUBTASKS = ("task complete",)
+EXCLUDED_LABEL = -1
 
 
 @dataclass
@@ -53,6 +54,9 @@ def load_dataset(root, check_videos=True):
     texts = {int(row["task_index"]): row["task"] for row in read_jsonl(root / "meta/tasks.jsonl")}
     text_to_id = {text: raw_id for raw_id, text in texts.items()}
     raw_to_class = {text_to_id[name]: index for index, name in enumerate(CLASS_NAMES)}
+    decoded_labels = dict(raw_to_class)
+    decoded_labels.update({raw_id: EXCLUDED_LABEL for raw_id, text in texts.items()
+                           if text in EXCLUDED_SUBTASKS})
     episodes, rows = {}, []
     metadata = sorted(read_jsonl(root / "meta/episodes.jsonl"), key=lambda row: row["episode_index"])
     for entry in tqdm(metadata, desc="Checking episodes"):
@@ -70,7 +74,7 @@ def load_dataset(root, check_videos=True):
                 or not np.array_equal(frames, np.arange(len(frames)))
                 or not np.all(table["episode_index"].to_numpy() == episode_id)
                 or not np.allclose(timestamps, frames / float(info["fps"]), atol=1e-5)
-                or len(descriptions) != 1 or not set(raw_labels).issubset(raw_to_class)):
+                or len(descriptions) != 1 or not set(raw_labels).issubset(decoded_labels)):
             raise ValueError(f"Invalid annotation sequence in episode {episode_id}")
         paths = tuple(root / info["video_path"].format(video_key=key, **fields) for key in CAMERAS)
         if check_videos:
@@ -85,7 +89,7 @@ def load_dataset(root, check_videos=True):
                     capture.release()
         kitchen = json.loads((root / "extras" / f"episode_{episode_id:06d}" / "ep_meta.json").read_text())
         episodes[episode_id] = Episode(
-            labels=np.array([raw_to_class[int(value)] for value in raw_labels], dtype=np.int64),
+            labels=np.array([decoded_labels[int(value)] for value in raw_labels], dtype=np.int64),
             timestamps=timestamps, video_paths=paths, task_description=texts[int(descriptions[0])],
         )
         rows.append(dict(episode_id=episode_id, n_frames=len(frames),
@@ -164,8 +168,8 @@ def make_windows(dataset, split_table, stride_frames):
         endpoints = sorted(set(range(0, row.n_frames, stride_frames)) | {row.n_frames - 1})
         rows.extend(dict(split=row.split, episode_id=row.episode_id, end_frame=end,
                          timestamp=float(episode.timestamps[end]), label=int(episode.labels[end]))
-                    for end in endpoints)
-    return pd.DataFrame(rows)
+                    for end in endpoints if episode.labels[end] != EXCLUDED_LABEL)
+    return pd.DataFrame(rows, columns=["split", "episode_id", "end_frame", "timestamp", "label"])
 
 
 def select_samples(samples, episode_ids):
@@ -173,7 +177,9 @@ def select_samples(samples, episode_ids):
 
 
 def class_weights(samples):
-    counts = np.bincount(samples["label"], minlength=len(CLASS_NAMES))
+    if not samples["label"].isin(range(len(CLASS_NAMES))).all():
+        raise ValueError("Training windows must contain active-subtask labels only")
+    counts = np.bincount(samples["label"].to_numpy(dtype=np.int64), minlength=len(CLASS_NAMES))
     if np.any(counts == 0):
         raise ValueError("Every class needs at least one training window")
     return torch.tensor(len(samples) / (len(CLASS_NAMES) * counts), dtype=torch.float32)
@@ -183,6 +189,8 @@ class CachedSubtaskDataset(Dataset):
     def __init__(self, samples, cache_paths, window_frames):
         if window_frames < 1:
             raise ValueError("Window must include at least one frame")
+        if not samples["label"].isin(range(len(CLASS_NAMES))).all():
+            raise ValueError("Feature windows must contain active-subtask labels only")
         self.samples = samples.reset_index(drop=True).copy()
         self.offsets = np.arange(-(int(window_frames) - 1), 1, dtype=np.int64)
         self.cache_paths = {int(eid): cache_paths[int(eid)] for eid in set(self.samples["episode_id"])}
