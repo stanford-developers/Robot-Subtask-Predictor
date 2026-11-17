@@ -45,15 +45,20 @@ class PrepareCoffeeData:
         return float(self.info["fps"])
 
 
-def load_dataset(root, check_videos=True):
+def load_dataset(root, check_videos=True, class_names=CLASS_NAMES, task_name=None):
     root = Path(root).expanduser().resolve()
-    complete, reason = dataset_status(root)
+    if task_name is None:
+        complete, reason = dataset_status(root)
+    else:
+        from download_10compositetasks_target import dataset_status as target_status
+        complete, reason = target_status(root, task_name)
     if not complete:
-        raise ValueError(f"Dataset unavailable at {root}: {reason}. Run download_preparecoffee.py first.")
+        script = "download_preparecoffee.py" if task_name is None else "download_10compositetasks_target.py"
+        raise ValueError(f"Dataset unavailable at {root}: {reason}. Run {script} first.")
     info = json.loads((root / "meta/info.json").read_text())
     texts = {int(row["task_index"]): row["task"] for row in read_jsonl(root / "meta/tasks.jsonl")}
     text_to_id = {text: raw_id for raw_id, text in texts.items()}
-    raw_to_class = {text_to_id[name]: index for index, name in enumerate(CLASS_NAMES)}
+    raw_to_class = {text_to_id[name]: index for index, name in enumerate(class_names)}
     decoded_labels = dict(raw_to_class)
     decoded_labels.update({raw_id: EXCLUDED_LABEL for raw_id, text in texts.items()
                            if text in EXCLUDED_SUBTASKS})
@@ -176,20 +181,21 @@ def select_samples(samples, episode_ids):
     return samples.loc[samples["episode_id"].isin(episode_ids)].reset_index(drop=True)
 
 
-def class_weights(samples):
-    if not samples["label"].isin(range(len(CLASS_NAMES))).all():
+def class_weights(samples, num_classes=len(CLASS_NAMES)):
+    if not samples["label"].isin(range(num_classes)).all():
         raise ValueError("Training windows must contain active-subtask labels only")
-    counts = np.bincount(samples["label"].to_numpy(dtype=np.int64), minlength=len(CLASS_NAMES))
+    counts = np.bincount(samples["label"].to_numpy(dtype=np.int64), minlength=num_classes)
     if np.any(counts == 0):
-        raise ValueError("Every class needs at least one training window")
-    return torch.tensor(len(samples) / (len(CLASS_NAMES) * counts), dtype=torch.float32)
+        raise ValueError(f"Every class needs training windows; missing class IDs: {np.flatnonzero(counts == 0).tolist()}. "
+                         "Use more training episodes, a smaller stride, or a different kitchen split.")
+    return torch.tensor(len(samples) / (num_classes * counts), dtype=torch.float32)
 
 
 class CachedSubtaskDataset(Dataset):
-    def __init__(self, samples, cache_paths, window_frames):
+    def __init__(self, samples, cache_paths, window_frames, num_classes=len(CLASS_NAMES)):
         if window_frames < 1:
             raise ValueError("Window must include at least one frame")
-        if not samples["label"].isin(range(len(CLASS_NAMES))).all():
+        if not samples["label"].isin(range(num_classes)).all():
             raise ValueError("Feature windows must contain active-subtask labels only")
         self.samples = samples.reset_index(drop=True).copy()
         self.offsets = np.arange(-(int(window_frames) - 1), 1, dtype=np.int64)

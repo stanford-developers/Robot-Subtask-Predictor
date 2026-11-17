@@ -119,7 +119,7 @@ def load_matching_checkpoint(path, experiment, device="cpu", model_config=None):
         saved_ids = saved["episode_ids"].get(name, saved["episode_ids"].get("reserved_test") if name == "test" else None)
         if saved_ids is None or sorted(saved_ids) != sorted(ids):
             raise ValueError(f"Checkpoint {name} episodes do not match this split")
-    for key in ("dataset_id", "dataset_fingerprint"):
+    for key in ("dataset_id", "dataset_fingerprint", "selected_tasks", "task_raw_to_class", "feature_cache_keys"):
         if key in saved and saved[key] != experiment.get(key):
             raise ValueError(f"Checkpoint {key} does not match this dataset")
     if model_config is not None and checkpoint["model_config"] != model_config:
@@ -128,13 +128,14 @@ def load_matching_checkpoint(path, experiment, device="cpu", model_config=None):
 
 
 def fit_temporal_model(train_loader, val_loader, weights, config, experiment, runs_dir, device):
-    if len(weights) != len(CLASS_NAMES) or not torch.all(weights > 0):
+    class_names = experiment.get("class_names", CLASS_NAMES)
+    if len(weights) != len(class_names) or not torch.all(torch.isfinite(weights) & (weights > 0)):
         raise ValueError("Provide positive training-derived weights for every class")
     seed_everything(config.seed)
     if train_loader.generator is not None:
         train_loader.generator.manual_seed(config.seed)
     model_config = dict(input_size=1536, hidden_size=config.hidden_size, num_layers=config.gru_layers,
-                        num_classes=len(CLASS_NAMES), dropout=config.dropout)
+                        num_classes=len(class_names), dropout=config.dropout)
     model = TemporalSubtaskClassifier(**model_config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
     dataset_id = experiment["dataset_id"]

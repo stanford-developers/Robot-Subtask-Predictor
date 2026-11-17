@@ -7,9 +7,9 @@ import numpy as np
 from .data import CLASS_NAMES
 
 
-def preview_window(dataset, episode_id, end_frame, window_frames):
+def preview_window(dataset, episode_id, end_frame, window_frames, class_names=CLASS_NAMES):
     episode = dataset.episodes[episode_id]
-    if not 0 <= episode.labels[end_frame] < len(CLASS_NAMES):
+    if not 0 <= episode.labels[end_frame] < len(class_names):
         raise ValueError("Choose a preview endpoint labeled with an active subtask")
     frames = np.maximum(end_frame + np.array([-(window_frames - 1), -(window_frames // 2), 0]), 0)
     fig, axes = plt.subplots(3, 3, figsize=(10, 9))
@@ -26,7 +26,7 @@ def preview_window(dataset, episode_id, end_frame, window_frames):
                 axes[camera, column].axis("off")
         finally:
             capture.release()
-    fig.suptitle(f"Episode {episode_id}: final-frame target = {CLASS_NAMES[episode.labels[end_frame]]}")
+    fig.suptitle(f"Episode {episode_id}: final-frame target = {class_names[episode.labels[end_frame]]}")
     fig.tight_layout()
     return fig
 
@@ -45,17 +45,18 @@ def plot_learning_curves(history, best_epoch):
     return fig
 
 
-def plot_confusion(confusion, title):
+def plot_confusion(confusion, title, class_names=CLASS_NAMES):
     support = confusion.sum(axis=1)
     normalized = np.divide(confusion, support[:, None], out=np.zeros_like(confusion, dtype=float),
                            where=support[:, None] > 0)
-    fig, axis = plt.subplots(figsize=(9, 7))
+    size = max(9, len(class_names) * 0.65)
+    fig, axis = plt.subplots(figsize=(size, max(7, size * 0.8)))
     image = axis.imshow(normalized, vmin=0, vmax=1, cmap="Blues")
-    labels = [textwrap.fill(name, 25) for name in CLASS_NAMES]
+    labels = [textwrap.fill(name, 30) for name in class_names]
     axis.set(xticks=range(len(labels)), yticks=range(len(labels)), xticklabels=labels, yticklabels=labels,
              xlabel="Predicted subtask", ylabel="Actual subtask", title=title)
     plt.setp(axis.get_xticklabels(), rotation=35, ha="right")
-    for actual in range(len(labels)):
+    for actual in range(len(labels)) if len(labels) <= 20 else ():
         for predicted in range(len(labels)):
             axis.text(predicted, actual, f"{confusion[actual, predicted]}\n{normalized[actual, predicted]:.0%}",
                       ha="center", va="center", color="white" if normalized[actual, predicted] > 0.5 else "black")
