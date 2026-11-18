@@ -1,3 +1,19 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Machine-specific Python environments and notebook scratch files
+/.venv/
+/.venv312/
+/.venv-vm/
+**/.ipynb_checkpoints/
+
+# Downloaded data and generated image features
+/robocasa_data/
+/PrepareCoffee_pretrain/
+/PrepareCoffee_target/
+/feature_cache/
+/pretrain/
+/target/
+*.tar
+*.tar.part

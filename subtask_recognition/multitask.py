@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from download_10compositetasks_target import DATASETS, dataset_status
+from download_10compositetasks_target import DATASETS, dataset_paths, dataset_status
 from download_preparecoffee import read_jsonl
 from .data import EXCLUDED_SUBTASKS, load_dataset, split_episodes
 from .training import metrics_from_confusion
@@ -37,12 +37,14 @@ class MultiTaskData:
 
 
 def load_target_tasks(data_dir, selected_tasks, check_videos=True):
+    """Load <data_dir>/target/<TaskName>/lerobot/ from the shared downloader."""
     if isinstance(selected_tasks, str):
-        raise ValueError('Use a list of task names, for example ["PrepareCoffee", "KettleBoiling"].')
+        raise ValueError('Use a list of task names, for example ["PrepareCoffee", "DeliverStraw"].')
     tasks = sorted(selected_tasks)
     if not tasks or len(tasks) != len(set(tasks)) or set(tasks) - set(DATASETS):
         raise ValueError(f"Choose unique task names from: {list(DATASETS)}")
-    roots = {task: Path(data_dir).expanduser().resolve() / f"{task}_target" / "lerobot" for task in tasks}
+    data_dir = Path(data_dir).expanduser().resolve()
+    roots = {task: dataset_paths(data_dir, task, "target")[0] for task in tasks}
     problems = []
     for task, root in roots.items():
         complete, reason = dataset_status(root, task)
