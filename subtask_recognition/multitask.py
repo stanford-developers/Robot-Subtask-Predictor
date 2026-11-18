@@ -1,4 +1,4 @@
-"""Multi-task target data with local annotation dictionaries and global episode IDs."""
+"""Multi-task data with local annotation dictionaries and global episode IDs."""
 
 import hashlib
 import json
@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from download_10compositetasks_target import DATASETS, dataset_paths, dataset_status
+from download_multi_compositetasks_target import DATASETS, dataset_paths, dataset_status
 from download_preparecoffee import read_jsonl
 from .data import EXCLUDED_SUBTASKS, load_dataset, split_episodes
 from .training import metrics_from_confusion
@@ -36,23 +36,25 @@ class MultiTaskData:
         return paths
 
 
-def load_target_tasks(data_dir, selected_tasks, check_videos=True):
-    """Load <data_dir>/target/<TaskName>/lerobot/ from the shared downloader."""
+def load_task_datasets(data_dir, selected_tasks, split="target", check_videos=True):
+    """Load one published split; numeric annotation IDs remain dataset-local."""
+    if split not in ("pretrain", "target"):
+        raise ValueError("Dataset split must be pretrain or target")
     if isinstance(selected_tasks, str):
         raise ValueError('Use a list of task names, for example ["PrepareCoffee", "DeliverStraw"].')
     tasks = sorted(selected_tasks)
     if not tasks or len(tasks) != len(set(tasks)) or set(tasks) - set(DATASETS):
         raise ValueError(f"Choose unique task names from: {list(DATASETS)}")
     data_dir = Path(data_dir).expanduser().resolve()
-    roots = {task: dataset_paths(data_dir, task, "target")[0] for task in tasks}
+    roots = {task: dataset_paths(data_dir, task, split)[0] for task in tasks}
     problems = []
     for task, root in roots.items():
         complete, reason = dataset_status(root, task)
         if not complete:
             problems.append(f"{task}: {reason}")
     if problems:
-        raise ValueError("Download selected target datasets with download_10compositetasks_target.py first:\n"
-                         + "\n".join(problems))
+        raise ValueError(f"Download selected {split} datasets with download_multi_compositetasks_target.py "
+                         f"(--data-dir {data_dir}, --splits {split}) first:\n" + "\n".join(problems))
 
     # Only IDs used in the actual subtask column are classes, never the whole dictionary.
     instructions = {}
@@ -104,6 +106,34 @@ def load_target_tasks(data_dir, selected_tasks, check_videos=True):
         raise ValueError("All selected datasets must use the same FPS")
     return MultiTaskData(datasets, episodes, pd.concat(tables, ignore_index=True),
                          tuple(vocabulary.class_name), vocabulary, digest.hexdigest(), rates.pop())
+
+
+
+def load_target_tasks(data_dir, selected_tasks, check_videos=True):
+    """Load <data_dir>/target/<TaskName>/lerobot/."""
+    return load_task_datasets(data_dir, selected_tasks, split="target", check_videos=check_videos)
+
+
+def load_pretrain_tasks(data_dir, selected_tasks, check_videos=True):
+    """Load <data_dir>/pretrain/<TaskName>/lerobot/."""
+    return load_task_datasets(data_dir, selected_tasks, split="pretrain", check_videos=check_videos)
+
+
+def split_pretrain_tasks(dataset, train_fraction=0.6, val_fraction=0.2, seed=42):
+    """Assign fractions of the union of kitchen pairs, shared across all tasks.
+
+    Counts are rounded down, with at least one group per split. The remaining
+    groups go to testing. Fractions describe kitchens, not episode proportions.
+    """
+    if (not np.isfinite(train_fraction) or not np.isfinite(val_fraction)
+            or train_fraction <= 0 or val_fraction <= 0 or train_fraction + val_fraction >= 1):
+        raise ValueError("Use positive finite training/validation fractions with sum below one")
+    groups = len(dataset.table.groupby(["layout_id", "style_id"]))
+    if groups < 3:
+        raise ValueError("At least three distinct kitchen pairs are needed")
+    train_count = max(1, int(np.floor(groups * train_fraction)))
+    val_count = max(1, int(np.floor(groups * val_fraction)))
+    return split_target_tasks(dataset, train_count, val_count, seed)
 
 
 def split_target_tasks(dataset, train_kitchens=6, val_kitchens=2, seed=42):

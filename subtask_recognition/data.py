@@ -50,10 +50,10 @@ def load_dataset(root, check_videos=True, class_names=CLASS_NAMES, task_name=Non
     if task_name is None:
         complete, reason = dataset_status(root)
     else:
-        from download_10compositetasks_target import dataset_status as target_status
+        from download_multi_compositetasks_target import dataset_status as target_status
         complete, reason = target_status(root, task_name)
     if not complete:
-        script = "download_preparecoffee.py" if task_name is None else "download_10compositetasks_target.py"
+        script = "download_preparecoffee.py" if task_name is None else "download_multi_compositetasks_target.py"
         raise ValueError(f"Dataset unavailable at {root}: {reason}. Run {script} first.")
     info = json.loads((root / "meta/info.json").read_text())
     texts = {int(row["task_index"]): row["task"] for row in read_jsonl(root / "meta/tasks.jsonl")}
