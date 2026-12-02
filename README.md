@@ -8,6 +8,17 @@ transition analysis, and reproduction commands are documented in
 [the temporal baseline report](docs/temporal_baselines.md).
 Actual CSV/JSON results and figures are in `results/temporal_baselines/`.
 
+## Controlled visual-context study
+
+Nine CPU experiments compare T=1, T=10 and T=100 using seeds 42, 43 and 44,
+with fixed kitchens and the same endpoints as the timing baselines.
+[Research evidence, limitations and reproduction commands](docs/visual_context_research.md)
+include the measured primary results and variation across seeds.
+[Mean/SD results](results/visual_context/seed_summary.csv),
+[primary comparison](results/visual_context/primary_test_table.md), and
+[figures](results/visual_context/figures/) are saved alongside all predictions.
+Checkpoints and shared feature arrays remain local and Git-ignored.
+
 ## PrepareCoffee GRU milestone
 
 ![Robot subtask recognition architecture](docs/figures/robot-subtask-architecture.png)

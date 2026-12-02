@@ -21,15 +21,14 @@ test_independent_prediction_metrics_every_region (test_visual_context.CompletedV
 test_seed_statistics_and_aggregate_exports (test_visual_context.CompletedVisualAudit.test_seed_statistics_and_aggregate_exports) ... ok
 test_exact_window_indices_and_start_padding (test_visual_context.VisualProtocolTests.test_exact_window_indices_and_start_padding) ... ok
 test_future_cached_rows_cannot_influence_prediction (test_visual_context.VisualProtocolTests.test_future_cached_rows_cannot_influence_prediction) ... ok
-test_partial_caches_are_rejected_and_valid_files_are_reused (test_visual_context.VisualProtocolTests.test_partial_caches_are_rejected_and_valid_files_are_reused) ... Cache: C:\Users\Shantanu\AppData\Local\Temp\tmprl75er6v\cache\unit_test\a6e6cb0100fd73c0
-Episodes: 1 | Features: 0.0 MB
-Frozen feature extraction:   0%|          | 0/6 [00:00<?, ?image/s]Frozen feature extraction: 100%|##########| 6/6 [00:00<00:00, 3000.22image/s, episode=0]
-ok
+test_partial_caches_are_rejected_and_valid_files_are_reused (test_visual_context.VisualProtocolTests.test_partial_caches_are_rejected_and_valid_files_are_reused) ... ok
 test_signed_regions_boundary_and_tie_convention (test_visual_context.VisualProtocolTests.test_signed_regions_boundary_and_tie_convention) ... ok
 test_window_length_does_not_change_training_sample_order (test_visual_context.VisualProtocolTests.test_window_length_does_not_change_training_sample_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 7.665s
+Ran 26 tests in 7.460s
 
 OK
+Cache: C:\Users\Shantanu\AppData\Local\Temp\tmpbg179pbx\cache\unit_test\a6e6cb0100fd73c0
+Episodes: 1 | Features: 0.0 MB
 Ready: 1 reused, 0 newly extracted episodes

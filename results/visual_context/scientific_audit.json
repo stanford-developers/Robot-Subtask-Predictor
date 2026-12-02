@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "scope": "Computational audit by the same AI assistant; not external human review",
+  "baseline_files_preserved": 32,
+  "source_pipeline_unchanged_from_commit": "415f172",
+  "core_source_sha256": {
+    "subtask_recognition/data.py": "c9357e8ab5f6962173b1dda31ed69d4121439fbc1f59c627282fcda792e787a3",
+    "subtask_recognition/features.py": "fa7571ea432c2c088066c2ec2c13ff9b6cc03171d3b4cf13715e4f7624de13eb",
+    "subtask_recognition/model.py": "111af8a65b0cb85666f7c643dee6328d879fa049fc36d8dea23edcd69275efc8",
+    "subtask_recognition/training.py": "dde1d0dc8896c6505fde0db10316382b6847c295edda9db667671f976afbde1a"
+  },
+  "split_seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "window_frames": [
+    1,
+    10,
+    100
+  ],
+  "models_completed": 9,
+  "exact_endpoint_counts": {
+    "test": 5302,
+    "train": 15372,
+    "val": 5447
+  },
+  "classes": [
+    "pick",
+    "place",
+    "press"
+  ],
+  "completion_label_excluded": true,
+  "feature_arrays_validated": 514,
+  "feature_frames": 279534,
+  "cache_hashes_checked_after_training": true,
+  "video_headers_checked": 1542,
+  "checkpoint_inference_splits_reproduced": 18,
+  "prediction_rows_reproduced": 96741,
+  "encoder_batch_causality": {
+    "passed": true,
+    "episode_id": 0,
+    "camera": "agentview_left",
+    "batch_size": 16,
+    "altered_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "current_frame": 0,
+    "max_abs_feature_difference": 0.0,
+    "batch_normalization_buffers_unchanged": true,
+    "all_encoder_parameters_frozen": true
+  },
+  "metric_regions": 5,
+  "comparison_rows": 110,
+  "per_class_rows": 330,
+  "tests_passed": 26,
+  "tests_skipped": 0,
+  "raw_camera_spot_checks": [
+    {
+      "split": "train",
+      "episode_id": 0,
+      "end_frame": 102,
+      "label": 0,
+      "camera": "observation.images.robot0_agentview_left"
+    },
+    {
+      "split": "train",
+      "episode_id": 0,
+      "end_frame": 102,
+      "label": 0,
+      "camera": "observation.images.robot0_agentview_right"
+    },
+    {
+      "split": "train",
+      "episode_id": 0,
+      "end_frame": 102,
+      "label": 0,
+      "camera": "observation.images.robot0_eye_in_hand"
+    },
+    {
+      "split": "val",
+      "episode_id": 5,
+      "end_frame": 181,
+      "label": 1,
+      "camera": "observation.images.robot0_agentview_left"
+    },
+    {
+      "split": "val",
+      "episode_id": 5,
+      "end_frame": 181,
+      "label": 1,
+      "camera": "observation.images.robot0_agentview_right"
+    },
+    {
+      "split": "val",
+      "episode_id": 5,
+      "end_frame": 181,
+      "label": 1,
+      "camera": "observation.images.robot0_eye_in_hand"
+    },
+    {
+      "split": "test",
+      "episode_id": 8,
+      "end_frame": 583,
+      "label": 2,
+      "camera": "observation.images.robot0_agentview_left"
+    },
+    {
+      "split": "test",
+      "episode_id": 8,
+      "end_frame": 583,
+      "label": 2,
+      "camera": "observation.images.robot0_agentview_right"
+    },
+    {
+      "split": "test",
+      "episode_id": 8,
+      "end_frame": 583,
+      "label": 2,
+      "camera": "observation.images.robot0_eye_in_hand"
+    }
+  ],
+  "raw_camera_observation": "No visible annotation overlays in the nine inspected images; not an exhaustive pixel audit",
+  "limitations": [
+    "Historical test exposure means not a pristine confirmatory holdout",
+    "One task, two test kitchens",
+    "Three-class before/after macro-F1 has ceiling 2/3",
+    "No significance tests or causal mechanism claims"
+  ]
+}
