@@ -19,7 +19,11 @@ COLORS=['#777777','#b77800','#0072b2','#009e73','#cc79a7']
 
 def save(fig,name):
     fig.savefig(OUT/'figures'/f'{name}.png',dpi=300,bbox_inches='tight')
-    fig.savefig(OUT/'figures'/f'{name}.svg',bbox_inches='tight')
+    vector=OUT/'figures'/f'{name}.svg'
+    fig.savefig(vector,bbox_inches='tight')
+    # Matplotlib emits trailing blanks in multiline SVG path data. Newlines
+    # already delimit those tokens, so stripping line tails preserves rendering.
+    vector.write_text('\n'.join(line.rstrip() for line in vector.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     plt.close(fig)
 
 
