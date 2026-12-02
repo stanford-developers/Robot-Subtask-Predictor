@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import DataLoader
-from subtask_recognition.data import CachedSubtaskDataset, class_weights
+from subtask_recognition.data import CachedSubtaskDataset, class_weights, load_dataset
 from subtask_recognition.training import load_temporal_checkpoint, run_epoch
 
 ROOT=Path(__file__).resolve().parent
@@ -17,6 +17,9 @@ OUT=ROOT/'results/visual_context'
 
 def main():
     torch.set_num_threads(14)
+    # Check every video header against annotations, not only the five benchmark videos.
+    dataset=load_dataset(ROOT/'PrepareCoffee_target/lerobot',check_videos=True)
+    assert len(dataset.episodes)==514 and dataset.table.n_frames.sum()==279534
     samples=pd.read_csv(OUT/'window_manifest.csv')
     features=pd.read_csv(OUT/'feature_manifest.csv')
     paths={int(row.episode_id):ROOT/row.path for row in features.itertuples()}
@@ -46,7 +49,7 @@ def main():
             checks.append(dict(tag=tag,split=split,rows=len(original),matched=True))
             print('Independently reproduced',tag,split,len(original),flush=True)
         del model
-    report=dict(checkpoint_inference=checks,passed=True,
+    report=dict(checkpoint_inference=checks,passed=True,video_headers_checked=1542,
         checkpoint_sha256={row['checkpoint']:hashlib.sha256((ROOT/row['checkpoint']).read_bytes()).hexdigest()
             for row in json.loads((OUT/'experiment_index.json').read_text())})
     (OUT/'inference_audit.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,4 +1,4 @@
-"""Resumable CPU execution of the preregistered T=1/10/100 comparison.
+"""Resumable CPU execution of the prespecified T=1/10/100 comparison.
 
 Uses the original encoder, cache, window dataset, GRU and fitting functions.
 No fitting decision uses held-out test scores. See docs/visual_context_research.md.

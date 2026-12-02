@@ -34,28 +34,42 @@ def main():
     test=primary.loc[primary.split=='test']
     table=test.pivot(index='model',columns='region',values=['accuracy','macro_f1','support']).reindex(ORDER)
     table.to_csv(OUT/'primary_test_table.csv')
-    (OUT/'primary_test_table.md').write_text(table.round(4).to_string()+'\n')
+    headings=['Model','Overall accuracy','Overall macro-F1','Near accuracy','Near macro-F1',
+              'Away accuracy','Away macro-F1','Before accuracy','After accuracy']
+    markdown=['| '+' | '.join(headings)+' |','| '+' | '.join(['---']*len(headings))+' |']
+    columns=[('accuracy','all'),('macro_f1','all'),('accuracy','within_1s'),('macro_f1','within_1s'),
+             ('accuracy','outside_1s'),('macro_f1','outside_1s'),('accuracy','before_1s'),('accuracy','after_1s')]
+    for name in ORDER:
+        markdown.append('| '+' | '.join([LABELS[name]]+[f'{table.loc[name,column]:.4f}' for column in columns])+' |')
+    (OUT/'primary_test_table.md').write_text('\n'.join(markdown)+'\n')
     regions=['all','within_1s','outside_1s']
     fig,axes=plt.subplots(1,2,figsize=(6.8,2.8),sharey=True)
     for ax,metric in zip(axes,['accuracy','macro_f1']):
         for i,name in enumerate(ORDER):
             scores=test.loc[test.model==name].set_index('region').loc[regions,metric]
             ax.bar(np.arange(3)+(i-2)*.15,scores,width=.15,color=COLORS[i],label=LABELS[name])
-        ax.set(xticks=np.arange(3),xticklabels=['Overall','Near transition','Away'],ylim=(0,1.03),
+        ax.set(xticks=np.arange(3),xticklabels=['Overall','Near\ntransition','Away'],ylim=(0,1.03),
                ylabel='Accuracy' if metric=='accuracy' else 'Macro-F1')
         ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
-    axes[0].legend(loc='upper center',bbox_to_anchor=(1.1,1.28),ncol=5,frameon=False)
-    fig.tight_layout();save(fig,'primary_comparison')
+    handles,labels=axes[0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.5,1),ncol=5,frameon=False,
+               columnspacing=.9,handlelength=1.4,handletextpad=.4)
+    fig.tight_layout(rect=(0,0,1,.88));save(fig,'primary_comparison')
     fig,axes=plt.subplots(1,2,figsize=(6.8,2.6),sharey=True)
     for ax,metric in zip(axes,['accuracy','macro_f1']):
         for i,name in enumerate(ORDER):
             scores=test.loc[test.model==name].set_index('region').loc[['before_1s','after_1s'],metric]
             ax.plot([0,1],scores,marker='o',markersize=3,color=COLORS[i],label=LABELS[name])
-        ax.set(xticks=[0,1],xticklabels=['Before [-1, 0) s','After [0, +1] s'],ylim=(0,1.03),
+        ax.set(xticks=[0,1],xticklabels=['Before\n[-1, 0) s','After\n[0, +1] s'],ylim=(0,1.03),
                ylabel='Accuracy' if metric=='accuracy' else 'Macro-F1')
+        if metric=='macro_f1':
+            ax.axhline(2/3,color='#999999',linestyle=':',linewidth=.8)
+            ax.set_title('Fixed 3-class F1: ceiling = 2/3 here',fontsize=8)
         ax.grid(axis='y',alpha=.2)
-    axes[0].legend(loc='upper center',bbox_to_anchor=(1.1,1.28),ncol=5,frameon=False)
-    fig.tight_layout();save(fig,'before_after')
+    handles,labels=axes[0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.5,1),ncol=5,frameon=False,
+               columnspacing=.9,handlelength=1.4,handletextpad=.4)
+    fig.tight_layout(rect=(0,0,1,.84));save(fig,'before_after')
     # Before includes -1s, after includes zero and +1s; labels above are abbreviated.
     index=json.loads((OUT/'experiment_index.json').read_text())
     for row in index:
@@ -85,13 +99,27 @@ def main():
             fig.suptitle(f'GRU T={window}: test confusion counts (row-normalized colors)',fontsize=8)
             fig.tight_layout();save(fig,f'{tag}_confusion')
     seeds=pd.read_csv(OUT/'seed_summary.csv')
+    def records(frame):
+        return [{k:None if pd.isna(v) else v for k,v in row.items()} for row in frame.to_dict('records')]
+    payload=dict(primary_seed=42,primary_results=records(primary),seed_results=records(seeds),
+                 standard_deviation='sample SD (ddof=1), training-seed variation with fixed kitchens; not a confidence interval')
+    (OUT/'aggregate_results.json').write_text(json.dumps(payload,indent=2,allow_nan=False)+'\n')
+    training=[]
+    for row in index:
+        window=int(row['model'].split('T')[1]);tag=f"seed{row['seed']}_T{window}"
+        history=pd.read_csv(OUT/tag/'history.csv')
+        training.append(dict(seed=row['seed'],window_frames=window,epochs_completed=len(history),
+                             selected_epoch=row['selected_epoch'],training_seconds=row['training_seconds'],
+                             checkpoint=row['checkpoint']))
+    pd.DataFrame(training).sort_values(['seed','window_frames']).to_csv(OUT/'training_summary.csv',index=False)
     if seeds.seeds.min()>1:
         fig,axes=plt.subplots(1,2,figsize=(6.8,2.5))
         for ax,metric in zip(axes,['accuracy','macro_f1']):
             for region,color in zip(['all','within_1s','outside_1s'],['#777777','#d55e00','#0072b2']):
                 rows=seeds.loc[(seeds.split=='test')&(seeds.region==region)].set_index('model').loc[ORDER[2:]]
                 ax.errorbar([.05,.5,5],rows[f'{metric}_mean'],yerr=rows[f'{metric}_std'],
-                            marker='o',markersize=3,capsize=3,label=region,color=color)
+                            marker='o',markersize=3,capsize=3,
+                            label={'all':'Overall','within_1s':'Near transition','outside_1s':'Away'}[region],color=color)
             ax.set(xscale='log',xticks=[.05,.5,5],xticklabels=['0.05','0.5','5'],xlabel='History (seconds)',
                    ylabel='Accuracy' if metric=='accuracy' else 'Macro-F1',ylim=(0,1.03))
             ax.legend(frameon=False)

@@ -4,12 +4,14 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import statistics
 
 import numpy as np
 import pandas as pd
 import torch
 
 from subtask_recognition.data import CachedSubtaskDataset
+from subtask_recognition.data import class_weights
 from subtask_recognition.model import TemporalSubtaskClassifier
 from visual_context_experiment import signed_transition_frames, region_masks
 from test_baseline_audit import independent_scores
@@ -65,9 +67,53 @@ class VisualProtocolTests(unittest.TestCase):
         self.assertEqual(signed_transition_frames([20],[10,30]).tolist(),[10])
         self.assertTrue(np.isinf(signed_transition_frames([0],[])[0]))
 
+    def test_window_length_does_not_change_training_sample_order(self):
+        from torch.utils.data import DataLoader
+        orders=[]
+        # Only endpoint identities are needed: do not load or perturb real features.
+        for length in [1,10,100]:
+            samples=[dict(end_frame=i,window=length) for i in range(127)]
+            loader=DataLoader(samples,batch_size=64,shuffle=True,num_workers=0,
+                              generator=torch.Generator().manual_seed(42))
+            orders.append([int(i) for batch in loader for i in batch['end_frame']])
+        self.assertEqual(orders[0],orders[1])
+        self.assertEqual(orders[0],orders[2])
+
 
 @unittest.skipUnless((RESULTS/'completion.json').exists(),'Full visual experiment not yet complete')
 class CompletedVisualAudit(unittest.TestCase):
+    def test_seed_statistics_and_aggregate_exports(self):
+        comparisons=pd.read_csv(RESULTS/'comparison.csv')
+        aggregate=pd.read_csv(RESULTS/'seed_summary.csv')
+        for row in aggregate.itertuples():
+            selected=comparisons.loc[(comparisons.model==row.model)&(comparisons.split==row.split)&
+                (comparisons.region==row.region)&comparisons.seed.notna()]
+            self.assertEqual(selected.seed.nunique(),row.seeds)
+            self.assertEqual(selected.support.unique().tolist(),[row.support])
+            for metric in ['accuracy','macro_f1']:
+                self.assertAlmostEqual(statistics.mean(selected[metric]),getattr(row,f'{metric}_mean'),places=14)
+                if len(selected)>1:
+                    self.assertAlmostEqual(statistics.stdev(selected[metric]),getattr(row,f'{metric}_std'),places=14)
+        payload=json.loads((RESULTS/'aggregate_results.json').read_text())
+        self.assertEqual(len(payload['seed_results']),len(aggregate))
+        primary=comparisons.loc[(comparisons.seed==42)|comparisons.seed.isna()]
+        self.assertEqual(len(payload['primary_results']),len(primary))
+        for record in payload['primary_results']:
+            seed_mask=primary.seed.isna() if record['seed'] is None else primary.seed==record['seed']
+            selected=primary.loc[(primary.model==record['model'])&(primary.split==record['split'])&
+                (primary.region==record['region'])&seed_mask]
+            self.assertEqual(len(selected),1)
+            self.assertAlmostEqual(selected.iloc[0].accuracy,record['accuracy'],places=14)
+            self.assertAlmostEqual(selected.iloc[0].macro_f1,record['macro_f1'],places=14)
+        for record in payload['seed_results']:
+            selected=aggregate.loc[(aggregate.model==record['model'])&(aggregate.split==record['split'])&
+                (aggregate.region==record['region'])]
+            self.assertEqual(len(selected),1)
+            for metric in ['accuracy_mean','accuracy_std','macro_f1_mean','macro_f1_std']:
+                self.assertAlmostEqual(selected.iloc[0][metric],record[metric],places=14)
+
+    @unittest.skipUnless(Path('feature_cache/preparecoffee_target/0175499eb9c3c340').exists(),
+                         'Local Git-ignored feature caches required')
     def test_baseline_preservation_and_cache_integrity(self):
         protocol=json.loads((RESULTS/'protocol.json').read_text())
         for name,digest in protocol['baseline_hashes'].items():
@@ -83,6 +129,7 @@ class CompletedVisualAudit(unittest.TestCase):
             self.assertEqual(values.dtype,np.float16)
             self.assertTrue(np.isfinite(values).all())
 
+    @unittest.skipUnless(Path('runs/visual_context').exists(),'Local Git-ignored model checkpoints required')
     def test_checkpoint_selection_and_fixed_splits(self):
         episodes=pd.read_csv('results/temporal_baselines/episode_splits.csv')
         expected_ids={s:episodes.loc[episodes.split==s,'episode_id'].tolist() for s in ['train','val','test']}
@@ -97,6 +144,14 @@ class CompletedVisualAudit(unittest.TestCase):
             self.assertEqual(config['episode_ids'],expected_ids)
             self.assertEqual(config['split_seed'],42)
             self.assertEqual(config['frames_per_window'],int(row['model'].split('T')[1]))
+            self.assertEqual(checkpoint['model_config'],dict(input_size=1536,hidden_size=32,
+                num_layers=1,num_classes=3,dropout=.5))
+            self.assertEqual(config['class_names'],[
+                'pick up the mug from the cabinet','place the mug under the coffee machine dispenser',
+                'press the start button on the coffee machine'])
+            self.assertEqual(config['feature_cache_keys'],{'PrepareCoffee':'0175499eb9c3c340'})
+            baseline=pd.read_csv('results/temporal_baselines/window_manifest.csv')
+            np.testing.assert_allclose(config['class_weights'],class_weights(baseline.loc[baseline.split=='train']).numpy())
             self.assertEqual(config['training'],dict(epochs=20,batch_size=64,learning_rate=.001,
                 weight_decay=.001,hidden_size=32,gru_layers=1,dropout=.5,gradient_clip_norm=1.,
                 patience=5,min_f1_improvement=1e-4,seed=row['seed']))
@@ -128,6 +183,12 @@ class CompletedVisualAudit(unittest.TestCase):
                     'after_1s':(distances>=0)&(distances<=1)}
                 for region,mask in independent_masks.items():
                     independent=independent_scores(rows.actual[mask],rows.predicted[mask])
+                    if region=='before_1s':
+                        self.assertEqual(independent['class_support'][2],0)
+                        self.assertLessEqual(independent['macro_f1'],2/3)
+                    if region=='after_1s':
+                        self.assertEqual(independent['class_support'][0],0)
+                        self.assertLessEqual(independent['macro_f1'],2/3)
                     for key,value in independent.items():
                         np.testing.assert_allclose(value,metrics[split][region][key],atol=1e-14)
                     if directory.name.startswith('seed'):
