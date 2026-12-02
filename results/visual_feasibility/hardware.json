@@ -1,0 +1,23 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 5 125H",
+  "physical_cores": 14,
+  "logical_processors": 18,
+  "physical_ram_bytes": 16506171392,
+  "free_physical_ram_kib_at_initial_inspection": 1706596,
+  "gpu": "Intel(R) Arc(TM) Graphics",
+  "gpu_driver_reported_adapter_ram_bytes": 2147479552,
+  "gpu_memory_note": "Integrated GPU; AdapterRAM is not a verified total shared-memory capacity",
+  "torch": "2.14.1+cpu",
+  "torch_cuda_build": null,
+  "cuda_available": false,
+  "mps_available": false,
+  "xpu_available": false,
+  "mkldnn_available": true,
+  "torch_threads": 14,
+  "torch_interop_threads": 14,
+  "weights_already_cached": "C:/Users/Shantanu/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
+  "weights_file_bytes": 46830571,
+  "extracted_dataset_bytes": 940301968,
+  "extracted_video_bytes": 610560246,
+  "hardware_query": "Read-only Win32_Processor, Win32_ComputerSystem, Win32_OperatingSystem and Win32_VideoController CIM queries; PyTorch availability checks"
+}
