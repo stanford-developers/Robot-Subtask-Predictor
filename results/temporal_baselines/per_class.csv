@@ -1,0 +1,37 @@
+model,split,region,label,subtask,precision,recall,f1,support
+majority,val,all,0,pick up the mug from the cabinet,0.0,0.0,0.0,1869
+majority,val,all,1,place the mug under the coffee machine dispenser,0.38645125757297594,1.0,0.557468220338983,2105
+majority,val,all,2,press the start button on the coffee machine,0.0,0.0,0.0,1473
+majority,val,within_1s,0,pick up the mug from the cabinet,0.0,0.0,0.0,214
+majority,val,within_1s,1,place the mug under the coffee machine dispenser,0.503393665158371,1.0,0.6696764484574869,445
+majority,val,within_1s,2,press the start button on the coffee machine,0.0,0.0,0.0,225
+majority,val,outside_1s,0,pick up the mug from the cabinet,0.0,0.0,0.0,1655
+majority,val,outside_1s,1,place the mug under the coffee machine dispenser,0.36379574841113305,1.0,0.5335047404788688,1660
+majority,val,outside_1s,2,press the start button on the coffee machine,0.0,0.0,0.0,1248
+majority,test,all,0,pick up the mug from the cabinet,0.0,0.0,0.0,1879
+majority,test,all,1,place the mug under the coffee machine dispenser,0.37702753677857415,1.0,0.5475962196959321,1999
+majority,test,all,2,press the start button on the coffee machine,0.0,0.0,0.0,1424
+majority,test,within_1s,0,pick up the mug from the cabinet,0.0,0.0,0.0,224
+majority,test,within_1s,1,place the mug under the coffee machine dispenser,0.4967532467532468,1.0,0.6637744034707158,459
+majority,test,within_1s,2,press the start button on the coffee machine,0.0,0.0,0.0,241
+majority,test,outside_1s,0,pick up the mug from the cabinet,0.0,0.0,0.0,1655
+majority,test,outside_1s,1,place the mug under the coffee machine dispenser,0.35175879396984927,1.0,0.5204460966542751,1540
+majority,test,outside_1s,2,press the start button on the coffee machine,0.0,0.0,0.0,1183
+elapsed_time,val,all,0,pick up the mug from the cabinet,0.9318306761957119,0.9069020866773676,0.9191973969631236,1869
+elapsed_time,val,all,1,place the mug under the coffee machine dispenser,0.7943648047454276,0.7634204275534442,0.7785852713178295,2105
+elapsed_time,val,all,2,press the start button on the coffee machine,0.7669781931464175,0.8357094365241005,0.7998700454840806,1473
+elapsed_time,val,within_1s,0,pick up the mug from the cabinet,0.5963302752293578,0.6074766355140186,0.6018518518518519,214
+elapsed_time,val,within_1s,1,place the mug under the coffee machine dispenser,0.5862068965517241,0.5730337078651685,0.5795454545454546,445
+elapsed_time,val,within_1s,2,press the start button on the coffee machine,0.5584415584415584,0.5733333333333334,0.5657894736842105,225
+elapsed_time,val,outside_1s,0,pick up the mug from the cabinet,0.9775140537164272,0.945619335347432,0.9613022113022113,1655
+elapsed_time,val,outside_1s,1,place the mug under the coffee machine dispenser,0.8513853904282116,0.8144578313253013,0.8325123152709359,1660
+elapsed_time,val,outside_1s,2,press the start button on the coffee machine,0.8020378457059679,0.8830128205128205,0.8405797101449275,1248
+elapsed_time,test,all,0,pick up the mug from the cabinet,0.9175420168067226,0.9297498669505055,0.9236056040179752,1879
+elapsed_time,test,all,1,place the mug under the coffee machine dispenser,0.7406698564593301,0.7743871935967984,0.7571533382245048,1999
+elapsed_time,test,all,2,press the start button on the coffee machine,0.7752293577981652,0.7120786516853933,0.7423133235724744,1424
+elapsed_time,test,within_1s,0,pick up the mug from the cabinet,0.5984555984555985,0.6919642857142857,0.6418219461697723,224
+elapsed_time,test,within_1s,1,place the mug under the coffee machine dispenser,0.5743801652892562,0.6056644880174292,0.5896076352067868,459
+elapsed_time,test,within_1s,2,press the start button on the coffee machine,0.574585635359116,0.4315352697095436,0.4928909952606635,241
+elapsed_time,test,outside_1s,0,pick up the mug from the cabinet,0.9677811550151976,0.9619335347432024,0.9648484848484848,1655
+elapsed_time,test,outside_1s,1,place the mug under the coffee machine dispenser,0.7907845579078456,0.8246753246753247,0.8073744437380801,1540
+elapsed_time,test,outside_1s,2,press the start button on the coffee machine,0.8074534161490683,0.7692307692307693,0.7878787878787878,1183
