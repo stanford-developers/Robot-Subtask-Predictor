@@ -5,6 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 import statistics
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -12,6 +14,7 @@ import torch
 
 from subtask_recognition.data import CachedSubtaskDataset
 from subtask_recognition.data import class_weights
+from subtask_recognition.features import FeatureCache
 from subtask_recognition.model import TemporalSubtaskClassifier
 from visual_context_experiment import signed_transition_frames, region_masks
 from test_baseline_audit import independent_scores
@@ -20,6 +23,36 @@ RESULTS=Path('results/visual_context')
 
 
 class VisualProtocolTests(unittest.TestCase):
+    def test_partial_caches_are_rejected_and_valid_files_are_reused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'meta').mkdir()
+            for name in ['info.json','tasks.jsonl','episodes.jsonl']:
+                (root/'meta'/name).write_text('{}\n')
+            videos=[]
+            for i in range(3):
+                path=root/f'camera{i}.mp4';path.write_bytes(b'placeholder');videos.append(path)
+            episode=SimpleNamespace(labels=np.array([0,1]),video_paths=tuple(videos))
+            dataset=SimpleNamespace(root=root,episodes={0:episode})
+            cache=FeatureCache(dataset,'unit_test',root/'cache',torch.nn.Identity(),
+                               'test transform','test weights','cpu')
+            cache.directory.mkdir(parents=True)
+            data,metadata=cache.paths(0)
+            np.save(data.with_suffix('.partial.npy'),np.zeros((2,1536),dtype=np.float16))
+            metadata.write_text(json.dumps(cache.metadata(0)))
+            self.assertFalse(cache.is_valid(0))
+            np.save(data,np.zeros((2,1536),dtype=np.float32))
+            self.assertFalse(cache.is_valid(0))
+            np.save(data,np.zeros((2,1536),dtype=np.float16))
+            self.assertTrue(cache.is_valid(0))
+            before=data.read_bytes()
+            with patch.object(cache,'extract',side_effect=AssertionError('valid cache must not be overwritten')):
+                reused=cache.prepare([0])
+            self.assertEqual(reused[0],data)
+            self.assertEqual(data.read_bytes(),before)
+            values=np.zeros((2,1536),dtype=np.float16);values[0,0]=np.nan
+            np.save(data,values)
+            self.assertFalse(cache.is_valid(0))
+
     def test_exact_window_indices_and_start_padding(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'features.npy'

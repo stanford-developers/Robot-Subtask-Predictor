@@ -7,9 +7,12 @@ os.environ.setdefault('TQDM_DISABLE','1')
 import numpy as np
 import pandas as pd
 import torch
+import cv2
+from PIL import Image
 from torch.utils.data import DataLoader
 from subtask_recognition.data import CachedSubtaskDataset, class_weights, load_dataset
 from subtask_recognition.training import load_temporal_checkpoint, run_epoch
+from subtask_recognition.model import load_image_encoder
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'results/visual_context'
@@ -20,6 +23,29 @@ def main():
     # Check every video header against annotations, not only the five benchmark videos.
     dataset=load_dataset(ROOT/'PrepareCoffee_target/lerobot',check_videos=True)
     assert len(dataset.episodes)==514 and dataset.table.n_frames.sum()==279534
+    # Batches can contain later frames during caching. Frozen eval-mode ResNet
+    # must not let their content affect the current frame through batch statistics.
+    encoder,transform,_=load_image_encoder(torch.device('cpu'))
+    assert not any(p.requires_grad for p in encoder.parameters())
+    assert not any(module.training for module in encoder.modules())
+    capture=cv2.VideoCapture(str(dataset.episodes[0].video_paths[0]))
+    images=[]
+    try:
+        for _ in range(16):
+            ok,bgr=capture.read();assert ok
+            images.append(transform(Image.fromarray(cv2.cvtColor(bgr,cv2.COLOR_BGR2RGB))))
+    finally:
+        capture.release()
+    original=torch.stack(images);changed=original.clone();changed[1:]=0
+    buffers={name:value.clone() for name,value in encoder.named_buffers()}
+    with torch.inference_mode():
+        first=encoder(original)[0];second=encoder(changed)[0]
+    torch.testing.assert_close(first,second,rtol=0,atol=0)
+    assert all(torch.equal(value,buffers[name]) for name,value in encoder.named_buffers())
+    encoder_check=dict(passed=True,episode_id=0,camera='agentview_left',batch_size=16,
+        altered_frames=list(range(1,16)),current_frame=0,max_abs_feature_difference=float((first-second).abs().max()),
+        batch_normalization_buffers_unchanged=True,all_encoder_parameters_frozen=True)
+    del encoder,images,original,changed,buffers,first,second
     samples=pd.read_csv(OUT/'window_manifest.csv')
     features=pd.read_csv(OUT/'feature_manifest.csv')
     paths={int(row.episode_id):ROOT/row.path for row in features.itertuples()}
@@ -49,7 +75,7 @@ def main():
             checks.append(dict(tag=tag,split=split,rows=len(original),matched=True))
             print('Independently reproduced',tag,split,len(original),flush=True)
         del model
-    report=dict(checkpoint_inference=checks,passed=True,video_headers_checked=1542,
+    report=dict(checkpoint_inference=checks,passed=True,video_headers_checked=1542,encoder_causality=encoder_check,
         checkpoint_sha256={row['checkpoint']:hashlib.sha256((ROOT/row['checkpoint']).read_bytes()).hexdigest()
             for row in json.loads((OUT/'experiment_index.json').read_text())})
     (OUT/'inference_audit.json').write_text(json.dumps(report,indent=2)+'\n')
