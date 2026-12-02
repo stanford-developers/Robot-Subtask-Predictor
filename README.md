@@ -1,6 +1,13 @@
 # Robot-Subtask-Predictor
 Training and Testing to see if a NN can predict robot subtasks when fed video input with specific temporal windows. RoboCasa365 Dataset
 
+## Temporal progression baselines
+
+CPU-only majority-class and elapsed-time baselines, executed target-data results,
+transition analysis, and reproduction commands are documented in
+[the temporal baseline report](docs/temporal_baselines.md).
+Actual CSV/JSON results and figures are in `results/temporal_baselines/`.
+
 ## PrepareCoffee GRU milestone
 
 ![Robot subtask recognition architecture](docs/figures/robot-subtask-architecture.png)
