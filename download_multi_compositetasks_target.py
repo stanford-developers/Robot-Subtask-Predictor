@@ -1,7 +1,7 @@
-"""Download five selected RoboCasa365 tasks, human pretraining and target data.
+"""Download eight selected RoboCasa365 tasks, human pretraining and target data.
 
 The historical filename is retained. Default output is
-<data-dir>/<pretrain|target>/<TaskName>/lerobot/ (10 datasets in total).
+<data-dir>/<pretrain|target>/<TaskName>/lerobot/ (16 datasets in total).
 
 Requires Python 3.9+ and only the standard library. Keep download_preparecoffee.py
 beside this file: its existing streaming downloader is reused.
@@ -23,6 +23,12 @@ from download_preparecoffee import CAMERAS, download_archive, read_jsonl
 # robocasa/models/assets/box_links/box_links_ds.json (checked 2026-11-16).
 # Both pretrain/composite and target/composite lerobot.tar entries are included.
 DATASETS = {
+    "LoadDishwasher": {"pretrain": "8kz74wy4atopdlghj0broqu3fwixqs3b",
+                       "target": "k1qxg8rgjs0le1cnv98xylysh9t0dd8z"},
+    "WashLettuce": {"pretrain": "5lwd8syx0wrim6jz8g4km267s7bsvsyz",
+                    "target": "jmcowh1gtmshr52sc55p2ww265y97doh"},
+    "KettleBoiling": {"pretrain": "kd5n5f2n026z8v9rroxkx5rek6zqnicw",
+                      "target": "r3rwnzdw6caab3vivwv6uknl9sr8ru6j"},
     "PrepareCoffee": {"pretrain": "beg5nc516vyihz0gt0zwtn78zncmgt68",
                       "target": "6h5x8zxnzdd20h9kz7h85mz1bfo3u1lv"},
     "PreSoakPan": {"pretrain": "1xlv8w13i4vgmp3jht3zfv3gzlrcaeie",
@@ -154,7 +160,7 @@ def main(argv=None):
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent / "robocasa_data",
                         help="Dataset destination (default: robocasa_data beside this script).")
     parser.add_argument("--tasks", nargs="+", choices=DATASETS, default=list(DATASETS),
-                        help="Optional subset; defaults to all five tasks.")
+                        help="Optional subset; defaults to all eight tasks.")
     parser.add_argument("--splits", nargs="+", choices=SPLITS, default=list(SPLITS),
                         help="Download pretrain, target, or both (default: both).")
     mode = parser.add_mutually_exclusive_group()

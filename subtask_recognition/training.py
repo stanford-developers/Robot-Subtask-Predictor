@@ -111,6 +111,9 @@ def load_matching_checkpoint(path, experiment, device="cpu", model_config=None):
     for key in keys:
         if saved.get(key) != experiment.get(key):
             raise ValueError(f"Checkpoint {key} does not match this experiment; restore its settings or train a fresh model")
+    if (("label_policy" in saved or "label_policy" in experiment)
+            and saved.get("label_policy") != experiment.get("label_policy")):
+        raise ValueError("Checkpoint label normalization policy does not match this experiment")
     saved_labels = {int(k): int(v) for k, v in saved["raw_to_class"].items()}
     expected_labels = {int(k): int(v) for k, v in experiment["raw_to_class"].items()}
     if saved_labels != expected_labels:

@@ -45,7 +45,7 @@ class PrepareCoffeeData:
         return float(self.info["fps"])
 
 
-def load_dataset(root, check_videos=True, class_names=CLASS_NAMES, task_name=None):
+def load_dataset(root, check_videos=True, class_names=CLASS_NAMES, task_name=None, instruction_aliases=None):
     root = Path(root).expanduser().resolve()
     if task_name is None:
         complete, reason = dataset_status(root)
@@ -57,8 +57,13 @@ def load_dataset(root, check_videos=True, class_names=CLASS_NAMES, task_name=Non
         raise ValueError(f"Dataset unavailable at {root}: {reason}. Run {script} first.")
     info = json.loads((root / "meta/info.json").read_text())
     texts = {int(row["task_index"]): row["task"] for row in read_jsonl(root / "meta/tasks.jsonl")}
-    text_to_id = {text: raw_id for raw_id, text in texts.items()}
-    raw_to_class = {text_to_id[name]: index for index, name in enumerate(class_names)}
+    aliases = instruction_aliases or {}
+    class_ids = {name: index for index, name in enumerate(class_names)}
+    raw_to_class = {raw_id: class_ids[aliases.get(text, text)]
+                    for raw_id, text in texts.items() if aliases.get(text, text) in class_ids}
+    missing = set(class_names) - {aliases.get(texts[raw], texts[raw]) for raw in raw_to_class}
+    if missing:
+        raise ValueError(f"Class instructions missing from dataset dictionary: {sorted(missing)}")
     decoded_labels = dict(raw_to_class)
     decoded_labels.update({raw_id: EXCLUDED_LABEL for raw_id, text in texts.items()
                            if text in EXCLUDED_SUBTASKS})
