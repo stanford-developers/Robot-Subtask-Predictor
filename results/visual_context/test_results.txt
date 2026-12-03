@@ -1,0 +1,34 @@
+test_all_nonvideo_input_hashes (test_baseline_audit.IndependentAudit.test_all_nonvideo_input_hashes) ... ok
+test_independent_fitting_selection_predictions_and_metrics (test_baseline_audit.IndependentAudit.test_independent_fitting_selection_predictions_and_metrics) ... ok
+test_no_duplicate_trajectories_across_splits (test_baseline_audit.IndependentAudit.test_no_duplicate_trajectories_across_splits) ... ok
+test_raw_labels_splits_endpoints_and_distances (test_baseline_audit.IndependentAudit.test_raw_labels_splits_endpoints_and_distances) ... ok
+test_summary_and_per_class_exports (test_baseline_audit.IndependentAudit.test_summary_and_per_class_exports) ... ok
+test_dataset_and_endpoint_reconstruction (test_temporal_baselines.SavedExperimentTests.test_dataset_and_endpoint_reconstruction) ... ok
+test_model_fits_training_only (test_temporal_baselines.SavedExperimentTests.test_model_fits_training_only) ... ok
+test_saved_predictions_reproduce_metrics (test_temporal_baselines.SavedExperimentTests.test_saved_predictions_reproduce_metrics) ... ok
+test_bin_boundary (test_temporal_baselines.TemporalBaselineTests.test_bin_boundary) ... ok
+test_documented_kitchens_do_not_leak (test_temporal_baselines.TemporalBaselineTests.test_documented_kitchens_do_not_leak) ... ok
+test_endpoint_grid_excludes_completion_and_keeps_early_frames (test_temporal_baselines.TemporalBaselineTests.test_endpoint_grid_excludes_completion_and_keeps_early_frames) ... ok
+test_invalid_width (test_temporal_baselines.TemporalBaselineTests.test_invalid_width) ... ok
+test_known_confusion_and_zero_support (test_temporal_baselines.TemporalBaselineTests.test_known_confusion_and_zero_support) ... ok
+test_reject_invalid_labels_and_broadcasting (test_temporal_baselines.TemporalBaselineTests.test_reject_invalid_labels_and_broadcasting) ... ok
+test_reject_invalid_prediction_times (test_temporal_baselines.TemporalBaselineTests.test_reject_invalid_prediction_times) ... ok
+test_segments_and_only_active_transitions (test_temporal_baselines.TemporalBaselineTests.test_segments_and_only_active_transitions) ... ok
+test_training_bins_and_unseen_fallback (test_temporal_baselines.TemporalBaselineTests.test_training_bins_and_unseen_fallback) ... ok
+test_baseline_preservation_and_cache_integrity (test_visual_context.CompletedVisualAudit.test_baseline_preservation_and_cache_integrity) ... ok
+test_checkpoint_selection_and_fixed_splits (test_visual_context.CompletedVisualAudit.test_checkpoint_selection_and_fixed_splits) ... ok
+test_independent_prediction_metrics_every_region (test_visual_context.CompletedVisualAudit.test_independent_prediction_metrics_every_region) ... ok
+test_seed_statistics_and_aggregate_exports (test_visual_context.CompletedVisualAudit.test_seed_statistics_and_aggregate_exports) ... ok
+test_exact_window_indices_and_start_padding (test_visual_context.VisualProtocolTests.test_exact_window_indices_and_start_padding) ... ok
+test_future_cached_rows_cannot_influence_prediction (test_visual_context.VisualProtocolTests.test_future_cached_rows_cannot_influence_prediction) ... ok
+test_partial_caches_are_rejected_and_valid_files_are_reused (test_visual_context.VisualProtocolTests.test_partial_caches_are_rejected_and_valid_files_are_reused) ... ok
+test_signed_regions_boundary_and_tie_convention (test_visual_context.VisualProtocolTests.test_signed_regions_boundary_and_tie_convention) ... ok
+test_window_length_does_not_change_training_sample_order (test_visual_context.VisualProtocolTests.test_window_length_does_not_change_training_sample_order) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.460s
+
+OK
+Cache: C:\Users\Shantanu\AppData\Local\Temp\tmpbg179pbx\cache\unit_test\a6e6cb0100fd73c0
+Episodes: 1 | Features: 0.0 MB
+Ready: 1 reused, 0 newly extracted episodes

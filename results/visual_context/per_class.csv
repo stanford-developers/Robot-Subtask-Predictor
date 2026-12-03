@@ -1,0 +1,331 @@
+model,seed,split,region,class_id,subtask,support,precision,recall,f1
+majority,,val,all,0,pick up the mug from the cabinet,1869,0.0,0.0,0.0
+majority,,val,all,1,place the mug under the coffee machine dispenser,2105,0.38645125757297594,1.0,0.557468220338983
+majority,,val,all,2,press the start button on the coffee machine,1473,0.0,0.0,0.0
+majority,,val,within_1s,0,pick up the mug from the cabinet,214,0.0,0.0,0.0
+majority,,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.503393665158371,1.0,0.6696764484574869
+majority,,val,within_1s,2,press the start button on the coffee machine,225,0.0,0.0,0.0
+majority,,val,outside_1s,0,pick up the mug from the cabinet,1655,0.0,0.0,0.0
+majority,,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.36379574841113305,1.0,0.5335047404788688
+majority,,val,outside_1s,2,press the start button on the coffee machine,1248,0.0,0.0,0.0
+majority,,val,before_1s,0,pick up the mug from the cabinet,214,0.0,0.0,0.0
+majority,,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.5,1.0,0.6666666666666666
+majority,,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+majority,,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+majority,,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.506578947368421,1.0,0.6724890829694323
+majority,,val,after_1s,2,press the start button on the coffee machine,225,0.0,0.0,0.0
+majority,,test,all,0,pick up the mug from the cabinet,1879,0.0,0.0,0.0
+majority,,test,all,1,place the mug under the coffee machine dispenser,1999,0.37702753677857415,1.0,0.5475962196959321
+majority,,test,all,2,press the start button on the coffee machine,1424,0.0,0.0,0.0
+majority,,test,within_1s,0,pick up the mug from the cabinet,224,0.0,0.0,0.0
+majority,,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.4967532467532468,1.0,0.6637744034707158
+majority,,test,within_1s,2,press the start button on the coffee machine,241,0.0,0.0,0.0
+majority,,test,outside_1s,0,pick up the mug from the cabinet,1655,0.0,0.0,0.0
+majority,,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.35175879396984927,1.0,0.5204460966542751
+majority,,test,outside_1s,2,press the start button on the coffee machine,1183,0.0,0.0,0.0
+majority,,test,before_1s,0,pick up the mug from the cabinet,224,0.0,0.0,0.0
+majority,,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.5,1.0,0.6666666666666666
+majority,,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+majority,,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+majority,,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.49369747899159666,1.0,0.6610407876230661
+majority,,test,after_1s,2,press the start button on the coffee machine,241,0.0,0.0,0.0
+elapsed_time,,val,all,0,pick up the mug from the cabinet,1869,0.9318306761957119,0.9069020866773676,0.9191973969631236
+elapsed_time,,val,all,1,place the mug under the coffee machine dispenser,2105,0.7943648047454276,0.7634204275534442,0.7785852713178295
+elapsed_time,,val,all,2,press the start button on the coffee machine,1473,0.7669781931464175,0.8357094365241005,0.7998700454840806
+elapsed_time,,val,within_1s,0,pick up the mug from the cabinet,214,0.5963302752293578,0.6074766355140186,0.6018518518518519
+elapsed_time,,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.5862068965517241,0.5730337078651685,0.5795454545454546
+elapsed_time,,val,within_1s,2,press the start button on the coffee machine,225,0.5584415584415584,0.5733333333333334,0.5657894736842105
+elapsed_time,,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9775140537164272,0.945619335347432,0.9613022113022113
+elapsed_time,,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.8513853904282116,0.8144578313253013,0.8325123152709359
+elapsed_time,,val,outside_1s,2,press the start button on the coffee machine,1248,0.8020378457059679,0.8830128205128205,0.8405797101449275
+elapsed_time,,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.6074766355140186,0.7558139534883721
+elapsed_time,,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.5714285714285714,0.5233644859813084,0.5463414634146342
+elapsed_time,,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+elapsed_time,,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+elapsed_time,,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.5983263598326359,0.6190476190476191,0.6085106382978723
+elapsed_time,,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.5733333333333334,0.7288135593220338
+elapsed_time,,test,all,0,pick up the mug from the cabinet,1879,0.9175420168067226,0.9297498669505055,0.9236056040179752
+elapsed_time,,test,all,1,place the mug under the coffee machine dispenser,1999,0.7406698564593301,0.7743871935967984,0.7571533382245048
+elapsed_time,,test,all,2,press the start button on the coffee machine,1424,0.7752293577981652,0.7120786516853933,0.7423133235724744
+elapsed_time,,test,within_1s,0,pick up the mug from the cabinet,224,0.5984555984555985,0.6919642857142857,0.6418219461697723
+elapsed_time,,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.5743801652892562,0.6056644880174292,0.5896076352067868
+elapsed_time,,test,within_1s,2,press the start button on the coffee machine,241,0.574585635359116,0.4315352697095436,0.4928909952606635
+elapsed_time,,test,outside_1s,0,pick up the mug from the cabinet,1655,0.9677811550151976,0.9619335347432024,0.9648484848484848
+elapsed_time,,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.7907845579078456,0.8246753246753247,0.8073744437380801
+elapsed_time,,test,outside_1s,2,press the start button on the coffee machine,1183,0.8074534161490683,0.7692307692307693,0.7878787878787878
+elapsed_time,,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.6919642857142857,0.8179419525065963
+elapsed_time,,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.6805555555555556,0.65625,0.6681818181818182
+elapsed_time,,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+elapsed_time,,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+elapsed_time,,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.48880597014925375,0.5574468085106383,0.5208747514910537
+elapsed_time,,test,after_1s,2,press the start button on the coffee machine,241,1.0,0.4315352697095436,0.6028985507246377
+visual_T1,42.0,val,all,0,pick up the mug from the cabinet,1869,0.9845218352681039,0.9529159978598181,0.9684611201740077
+visual_T1,42.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.884089907448215,0.9529691211401425,0.9172382258802012
+visual_T1,42.0,val,all,2,press the start button on the coffee machine,1473,0.9349890430971513,0.8689748811948405,0.9007741027445461
+visual_T1,42.0,val,within_1s,0,pick up the mug from the cabinet,214,0.8829787234042553,0.7757009345794392,0.8258706467661692
+visual_T1,42.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7304964539007093,0.9258426966292135,0.8166501486620417
+visual_T1,42.0,val,within_1s,2,press the start button on the coffee machine,225,0.8939393939393939,0.5244444444444445,0.6610644257703081
+visual_T1,42.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9962985811227637,0.9758308157099698,0.985958485958486
+visual_T1,42.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9348973607038124,0.9602409638554217,0.9473997028231798
+visual_T1,42.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9393694421988682,0.9310897435897436,0.9352112676056338
+visual_T1,42.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.7757009345794392,0.8736842105263158
+visual_T1,42.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8064516129032258,0.9345794392523364,0.8658008658008658
+visual_T1,42.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,42.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,42.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.6708860759493671,0.9177489177489178,0.7751371115173674
+visual_T1,42.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.5244444444444445,0.6880466472303207
+visual_T1,42.0,test,all,0,pick up the mug from the cabinet,1879,0.9937185929648241,0.8419372006386375,0.9115528666090463
+visual_T1,42.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.8806603773584906,0.9339669834917459,0.9065307113377034
+visual_T1,42.0,test,all,2,press the start button on the coffee machine,1424,0.7855345911949686,0.8771067415730337,0.8287989382879893
+visual_T1,42.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9441340782122905,0.7544642857142857,0.8387096774193549
+visual_T1,42.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7713754646840149,0.9041394335511983,0.8324974924774323
+visual_T1,42.0,test,within_1s,2,press the start button on the coffee machine,241,0.8260869565217391,0.7095435684647303,0.7633928571428571
+visual_T1,42.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.8537764350453172,0.9211212516297262
+visual_T1,42.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9178255372945638,0.9428571428571428,0.9301729660474055
+visual_T1,42.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.779464931308749,0.9112426035502958,0.8402182385035074
+visual_T1,42.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.7544642857142857,0.8600508905852418
+visual_T1,42.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.7862903225806451,0.8705357142857143,0.826271186440678
+visual_T1,42.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,42.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,42.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.7586206896551724,0.9361702127659575,0.8380952380952381
+visual_T1,42.0,test,after_1s,2,press the start button on the coffee machine,241,0.9715909090909091,0.7095435684647303,0.8201438848920863
+visual_T10,42.0,val,all,0,pick up the mug from the cabinet,1869,0.9729132117191819,0.9416800428036383,0.957041870581838
+visual_T10,42.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.8755575379125781,0.932541567695962,0.9031515988037727
+visual_T10,42.0,val,all,2,press the start button on the coffee machine,1473,0.9154727793696275,0.8676171079429735,0.8909027535726735
+visual_T10,42.0,val,within_1s,0,pick up the mug from the cabinet,214,0.8288770053475936,0.7242990654205608,0.773067331670823
+visual_T10,42.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7373358348968105,0.8831460674157303,0.803680981595092
+visual_T10,42.0,val,within_1s,2,press the start button on the coffee machine,225,0.8475609756097561,0.6177777777777778,0.7146529562982005
+visual_T10,42.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9895191122071517,0.9697885196374623,0.9795544705523345
+visual_T10,42.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9186658864833236,0.9457831325301205,0.9320273078064708
+visual_T10,42.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.924512987012987,0.9126602564102564,0.9185483870967742
+visual_T10,42.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.7242990654205608,0.8401084010840109
+visual_T10,42.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.7620967741935484,0.883177570093458,0.8181818181818182
+visual_T10,42.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,42.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,42.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7157894736842105,0.8831168831168831,0.7906976744186046
+visual_T10,42.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6177777777777778,0.7637362637362637
+visual_T10,42.0,test,all,0,pick up the mug from the cabinet,1879,0.9957601453664445,0.8749334752527941,0.9314447592067989
+visual_T10,42.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.8949557982319293,0.8609304652326163,0.8776134625191229
+visual_T10,42.0,test,all,2,press the start button on the coffee machine,1424,0.7592592592592593,0.9213483146067416,0.8324873096446701
+visual_T10,42.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9583333333333334,0.71875,0.8214285714285714
+visual_T10,42.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7720739219712526,0.8191721132897604,0.7949260042283298
+visual_T10,42.0,test,within_1s,2,press the start button on the coffee machine,241,0.7137546468401487,0.7966804979253111,0.7529411764705882
+visual_T10,42.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.89607250755287,0.9451880178457617
+visual_T10,42.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9366295264623955,0.8733766233766234,0.9038978494623656
+visual_T10,42.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.7676490747087046,0.9467455621301775,0.8478425435276306
+visual_T10,42.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.71875,0.8363636363636363
+visual_T10,42.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.7116279069767442,0.6830357142857143,0.6970387243735763
+visual_T10,42.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,42.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,42.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.8198529411764706,0.948936170212766,0.8796844181459567
+visual_T10,42.0,test,after_1s,2,press the start button on the coffee machine,241,0.9746192893401016,0.7966804979253111,0.8767123287671232
+visual_T100,42.0,val,all,0,pick up the mug from the cabinet,1869,0.9839156960621187,0.9491706795077581,0.9662309368191722
+visual_T100,42.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9042995839112344,0.9292161520190024,0.9165885660731021
+visual_T100,42.0,val,all,2,press the start button on the coffee machine,1473,0.9142471303173532,0.9192124915139172,0.916723087339201
+visual_T100,42.0,val,within_1s,0,pick up the mug from the cabinet,214,0.8571428571428571,0.7570093457943925,0.8039702233250621
+visual_T100,42.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7584830339321357,0.8539325842696629,0.8033826638477801
+visual_T100,42.0,val,within_1s,2,press the start button on the coffee machine,225,0.7989690721649485,0.6888888888888889,0.7398568019093079
+visual_T100,42.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9987608426270136,0.9740181268882175,0.9862343224227592
+visual_T100,42.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9482551143200962,0.9493975903614458,0.9488260084286574
+visual_T100,42.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9316239316239316,0.9607371794871795,0.945956607495069
+visual_T100,42.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.7570093457943925,0.8617021276595744
+visual_T100,42.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.7709251101321586,0.8177570093457944,0.7936507936507936
+visual_T100,42.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,42.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,42.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7481751824817519,0.8874458874458875,0.8118811881188119
+visual_T100,42.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6888888888888889,0.8157894736842105
+visual_T100,42.0,test,all,0,pick up the mug from the cabinet,1879,0.9863481228668942,0.9228312932410857,0.9535331317019522
+visual_T100,42.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.9473398479913138,0.8729364682341171,0.9086175475136683
+visual_T100,42.0,test,all,2,press the start button on the coffee machine,1424,0.799647473560517,0.9557584269662921,0.8707613563659629
+visual_T100,42.0,test,within_1s,0,pick up the mug from the cabinet,224,0.8899082568807339,0.8660714285714286,0.8778280542986425
+visual_T100,42.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.8423529411764706,0.7799564270152506,0.8099547511312217
+visual_T100,42.0,test,within_1s,2,press the start button on the coffee machine,241,0.7153024911032029,0.8340248962655602,0.7701149425287356
+visual_T100,42.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.9305135951661632,0.9640062597809077
+visual_T100,42.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9788285109386027,0.9006493506493507,0.938112952316537
+visual_T100,42.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.8163265306122449,0.9805579036348268,0.890937019969278
+visual_T100,42.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8660714285714286,0.9282296650717703
+visual_T100,42.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.85,0.6830357142857143,0.7574257425742574
+visual_T100,42.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,42.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,42.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.8367346938775511,0.8723404255319149,0.8541666666666666
+visual_T100,42.0,test,after_1s,2,press the start button on the coffee machine,241,0.9710144927536232,0.8340248962655602,0.8973214285714286
+visual_T1,43.0,val,all,0,pick up the mug from the cabinet,1869,0.9615587151132174,0.9769930444087748,0.9692144373673036
+visual_T1,43.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9205673758865248,0.9249406175771971,0.9227488151658768
+visual_T1,43.0,val,all,2,press the start button on the coffee machine,1473,0.9155617585484996,0.8906992532247114,0.9029593943565037
+visual_T1,43.0,val,within_1s,0,pick up the mug from the cabinet,214,0.831858407079646,0.8785046728971962,0.8545454545454545
+visual_T1,43.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7987421383647799,0.8561797752808988,0.8264642082429501
+visual_T1,43.0,val,within_1s,2,press the start button on the coffee machine,225,0.8397790055248618,0.6755555555555556,0.7487684729064039
+visual_T1,43.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9790794979079498,0.9897280966767371,0.984375
+visual_T1,43.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9560439560439561,0.9433734939759036,0.9496664645239539
+visual_T1,43.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9265175718849841,0.9294871794871795,0.928
+visual_T1,43.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.8785046728971962,0.9353233830845771
+visual_T1,43.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8767772511848341,0.8644859813084113,0.8705882352941177
+visual_T1,43.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,43.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,43.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7368421052631579,0.8484848484848485,0.7887323943661971
+visual_T1,43.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6755555555555556,0.8063660477453581
+visual_T1,43.0,test,all,0,pick up the mug from the cabinet,1879,0.9895947426067908,0.9616817456093667,0.9754385964912281
+visual_T1,43.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.8798165137614679,0.959479739869935,0.9179229480737019
+visual_T1,43.0,test,all,2,press the start button on the coffee machine,1424,0.9236111111111112,0.8405898876404494,0.8801470588235294
+visual_T1,43.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9107981220657277,0.8660714285714286,0.8878718535469108
+visual_T1,43.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.774074074074074,0.9106753812636166,0.8368368368368369
+visual_T1,43.0,test,within_1s,2,press the start button on the coffee machine,241,0.8713450292397661,0.6182572614107884,0.7233009708737864
+visual_T1,43.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.9746223564954682,0.9871481028151775
+visual_T1,43.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9146341463414634,0.974025974025974,0.9433962264150944
+visual_T1,43.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.9315555555555556,0.885883347421809,0.9081455805892548
+visual_T1,43.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8660714285714286,0.9282296650717703
+visual_T1,43.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.8717948717948718,0.9107142857142857,0.8908296943231441
+visual_T1,43.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,43.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,43.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.6993464052287581,0.9106382978723404,0.7911275415896488
+visual_T1,43.0,test,after_1s,2,press the start button on the coffee machine,241,0.9867549668874173,0.6182572614107884,0.7602040816326531
+visual_T10,43.0,val,all,0,pick up the mug from the cabinet,1869,0.9687668282175552,0.9625468164794008,0.9656468062265163
+visual_T10,43.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9182990922121357,0.913064133016627,0.9156741305383516
+visual_T10,43.0,val,all,2,press the start button on the coffee machine,1473,0.8917835671342685,0.9063136456211812,0.898989898989899
+visual_T10,43.0,val,within_1s,0,pick up the mug from the cabinet,214,0.8509615384615384,0.8271028037383178,0.8388625592417062
+visual_T10,43.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7707509881422925,0.8764044943820225,0.8201892744479495
+visual_T10,43.0,val,within_1s,2,press the start button on the coffee machine,225,0.8529411764705882,0.6444444444444445,0.7341772151898734
+visual_T10,43.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9836264402668283,0.980060422960725,0.9818401937046005
+visual_T10,43.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9653434152488973,0.9228915662650602,0.9436402833384663
+visual_T10,43.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.8967596081386586,0.9535256410256411,0.9242718446601942
+visual_T10,43.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.8271028037383178,0.9053708439897699
+visual_T10,43.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8362831858407079,0.883177570093458,0.8590909090909091
+visual_T10,43.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,43.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,43.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7178571428571429,0.8701298701298701,0.786692759295499
+visual_T10,43.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6444444444444445,0.7837837837837838
+visual_T10,43.0,test,all,0,pick up the mug from the cabinet,1879,0.9915682967959528,0.9387972325705163,0.9644614543466375
+visual_T10,43.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.9072265625,0.9294647323661831,0.918211020509019
+visual_T10,43.0,test,all,2,press the start button on the coffee machine,1424,0.8576271186440678,0.8883426966292135,0.8727147292169714
+visual_T10,43.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9463414634146341,0.8660714285714286,0.9044289044289044
+visual_T10,43.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7919847328244275,0.9041394335511983,0.844354018311292
+visual_T10,43.0,test,within_1s,2,press the start button on the coffee machine,241,0.8256410256410256,0.6680497925311203,0.7385321100917431
+visual_T10,43.0,test,outside_1s,0,pick up the mug from the cabinet,1655,0.9974587039390089,0.9486404833836858,0.972437287085785
+visual_T10,43.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9468503937007874,0.937012987012987,0.9419060052219321
+visual_T10,43.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.8625,0.9332206255283179,0.8964677222898904
+visual_T10,43.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8660714285714286,0.9282296650717703
+visual_T10,43.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.8693693693693694,0.8616071428571429,0.8654708520179372
+visual_T10,43.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,43.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,43.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.7350993377483444,0.9446808510638298,0.8268156424581006
+visual_T10,43.0,test,after_1s,2,press the start button on the coffee machine,241,0.9877300613496932,0.6680497925311203,0.7970297029702971
+visual_T100,43.0,val,all,0,pick up the mug from the cabinet,1869,0.9858597285067874,0.9325842696629213,0.9584822656035193
+visual_T100,43.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.892174704276615,0.9315914489311163,0.9114571229374855
+visual_T100,43.0,val,all,2,press the start button on the coffee machine,1473,0.9088453747467927,0.9137813985064495,0.9113067027758971
+visual_T100,43.0,val,within_1s,0,pick up the mug from the cabinet,214,0.9197530864197531,0.6962616822429907,0.7925531914893617
+visual_T100,43.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7422303473491774,0.9123595505617977,0.8185483870967742
+visual_T100,43.0,val,within_1s,2,press the start button on the coffee machine,225,0.8514285714285714,0.6622222222222223,0.745
+visual_T100,43.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9925280199252802,0.963141993957704,0.9776142287641828
+visual_T100,43.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9418534221683827,0.9367469879518072,0.9392932648746602
+visual_T100,43.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9165390505359877,0.9591346153846154,0.9373531714956931
+visual_T100,43.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.6962616822429907,0.8209366391184573
+visual_T100,43.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.7430830039525692,0.8785046728971962,0.8051391862955032
+visual_T100,43.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,43.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,43.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7414965986394558,0.9437229437229437,0.8304761904761905
+visual_T100,43.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6622222222222223,0.7967914438502673
+visual_T100,43.0,test,all,0,pick up the mug from the cabinet,1879,0.9912663755458515,0.9664715274081959,0.9787119374831582
+visual_T100,43.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.8912745545911375,0.9759879939969985,0.9317096466093601
+visual_T100,43.0,test,all,2,press the start button on the coffee machine,1424,0.9570647931303669,0.8609550561797753,0.9064695009242144
+visual_T100,43.0,test,within_1s,0,pick up the mug from the cabinet,224,0.934010152284264,0.8214285714285714,0.8741092636579573
+visual_T100,43.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7607142857142857,0.9281045751633987,0.8361138370951914
+visual_T100,43.0,test,within_1s,2,press the start button on the coffee machine,241,0.8802395209580839,0.6099585062240664,0.7205882352941176
+visual_T100,43.0,test,outside_1s,0,pick up the mug from the cabinet,1655,0.998165137614679,0.9861027190332327,0.99209726443769
+visual_T100,43.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9361571516267649,0.9902597402597403,0.96244872199432
+visual_T100,43.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.9685816876122083,0.9120879120879121,0.9394862864606008
+visual_T100,43.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8214285714285714,0.9019607843137255
+visual_T100,43.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.8373983739837398,0.9196428571428571,0.8765957446808511
+visual_T100,43.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,43.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,43.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.7006369426751592,0.9361702127659575,0.8014571948998178
+visual_T100,43.0,test,after_1s,2,press the start button on the coffee machine,241,0.9865771812080537,0.6099585062240664,0.7538461538461538
+visual_T1,44.0,val,all,0,pick up the mug from the cabinet,1869,0.9770114942528736,0.9550561797752809,0.9659090909090909
+visual_T1,44.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9039522058823529,0.9344418052256532,0.918944171922448
+visual_T1,44.0,val,all,2,press the start button on the coffee machine,1473,0.9120498614958449,0.8940936863543788,0.9029825162838533
+visual_T1,44.0,val,within_1s,0,pick up the mug from the cabinet,214,0.9076923076923077,0.8271028037383178,0.8655256723716381
+visual_T1,44.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7720306513409961,0.9056179775280899,0.8335056876938987
+visual_T1,44.0,val,within_1s,2,press the start button on the coffee machine,225,0.8502994011976048,0.6311111111111111,0.7244897959183674
+visual_T1,44.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9852941176470589,0.9716012084592145,0.978399756616976
+visual_T1,44.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9455864570737605,0.9421686746987952,0.943874471937236
+visual_T1,44.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9201252936570086,0.9415064102564102,0.9306930693069307
+visual_T1,44.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.8271028037383178,0.9053708439897699
+visual_T1,44.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8370044052863436,0.8878504672897196,0.8616780045351474
+visual_T1,44.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,44.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,44.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.7220338983050848,0.922077922077922,0.8098859315589354
+visual_T1,44.0,val,after_1s,2,press the start button on the coffee machine,225,0.993006993006993,0.6311111111111111,0.7717391304347826
+visual_T1,44.0,test,all,0,pick up the mug from the cabinet,1879,0.9940546967895363,0.8898350186269293,0.9390620612187588
+visual_T1,44.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.8889934148635936,0.9454727363681841,0.9163636363636364
+visual_T1,44.0,test,all,2,press the start button on the coffee machine,1424,0.8460508701472557,0.8876404494382022,0.866346812885538
+visual_T1,44.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9447513812154696,0.7633928571428571,0.8444444444444444
+visual_T1,44.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7589285714285714,0.9259259259259259,0.8341511285574092
+visual_T1,44.0,test,within_1s,2,press the start button on the coffee machine,241,0.8688524590163934,0.6597510373443983,0.75
+visual_T1,44.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.9069486404833836,0.9512040557667935
+visual_T1,44.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9355044699872286,0.9512987012987013,0.9433354797166774
+visual_T1,44.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.8428680396643783,0.9340659340659341,0.8861267040898155
+visual_T1,44.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.7633928571428571,0.8658227848101265
+visual_T1,44.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.792156862745098,0.9017857142857143,0.8434237995824635
+visual_T1,44.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T1,44.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T1,44.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.7311475409836066,0.948936170212766,0.825925925925926
+visual_T1,44.0,test,after_1s,2,press the start button on the coffee machine,241,0.9875776397515528,0.6597510373443983,0.7910447761194029
+visual_T10,44.0,val,all,0,pick up the mug from the cabinet,1869,0.9638105375199574,0.9689673622257892,0.9663820704375667
+visual_T10,44.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9093045112781954,0.9192399049881235,0.9142452161587526
+visual_T10,44.0,val,all,2,press the start button on the coffee machine,1473,0.9076388888888889,0.8873048200950441,0.8973566769653278
+visual_T10,44.0,val,within_1s,0,pick up the mug from the cabinet,214,0.8177777777777778,0.8598130841121495,0.8382687927107062
+visual_T10,44.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.7670682730923695,0.8584269662921349,0.8101802757158006
+visual_T10,44.0,val,within_1s,2,press the start button on the coffee machine,225,0.84472049689441,0.6044444444444445,0.7046632124352331
+visual_T10,44.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9836759371221282,0.9830815709969789,0.9833786642490179
+visual_T10,44.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9527607361963191,0.9355421686746987,0.9440729483282675
+visual_T10,44.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9155590304925724,0.938301282051282,0.926790660862683
+visual_T10,44.0,val,before_1s,0,pick up the mug from the cabinet,214,0.9945945945945946,0.8598130841121495,0.9223057644110275
+visual_T10,44.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8623853211009175,0.8785046728971962,0.8703703703703703
+visual_T10,44.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,44.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,44.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.6928571428571428,0.8398268398268398,0.7592954990215264
+visual_T10,44.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.6044444444444445,0.7534626038781164
+visual_T10,44.0,test,all,0,pick up the mug from the cabinet,1879,0.9907460960092539,0.9116551357104843,0.9495565410199557
+visual_T10,44.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.9106145251396648,0.8969484742371185,0.9037298387096774
+visual_T10,44.0,test,all,2,press the start button on the coffee machine,1424,0.8048628428927681,0.9066011235955056,0.8527080581241744
+visual_T10,44.0,test,within_1s,0,pick up the mug from the cabinet,224,0.9234449760765551,0.8616071428571429,0.8914549653579676
+visual_T10,44.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.7864271457085829,0.8583877995642701,0.8208333333333333
+visual_T10,44.0,test,within_1s,2,press the start button on the coffee machine,241,0.7710280373831776,0.6846473029045643,0.7252747252747253
+visual_T10,44.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.918429003021148,0.9574803149606299
+visual_T10,44.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9529972752043597,0.9084415584415585,0.930186170212766
+visual_T10,44.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.8100719424460432,0.9518174133558749,0.8752429071123202
+visual_T10,44.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8616071428571429,0.9256594724220624
+visual_T10,44.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.8516746411483254,0.7946428571428571,0.8221709006928406
+visual_T10,44.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T10,44.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T10,44.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.7397260273972602,0.9191489361702128,0.8197343453510436
+visual_T10,44.0,test,after_1s,2,press the start button on the coffee machine,241,0.9821428571428571,0.6846473029045643,0.8068459657701712
+visual_T100,44.0,val,all,0,pick up the mug from the cabinet,1869,0.9801652892561984,0.9518459069020867,0.9657980456026058
+visual_T100,44.0,val,all,1,place the mug under the coffee machine dispenser,2105,0.9283325370281892,0.923040380047506,0.9256788947117676
+visual_T100,44.0,val,all,2,press the start button on the coffee machine,1473,0.9031838856400259,0.9436524100475221,0.9229747675962815
+visual_T100,44.0,val,within_1s,0,pick up the mug from the cabinet,214,0.890625,0.7990654205607477,0.8423645320197044
+visual_T100,44.0,val,within_1s,1,place the mug under the coffee machine dispenser,445,0.8096234309623431,0.8696629213483146,0.838569880823402
+visual_T100,44.0,val,within_1s,2,press the start button on the coffee machine,225,0.822429906542056,0.7822222222222223,0.8018223234624146
+visual_T100,44.0,val,outside_1s,0,pick up the mug from the cabinet,1655,0.9907578558225508,0.9716012084592145,0.9810860280658938
+visual_T100,44.0,val,outside_1s,1,place the mug under the coffee machine dispenser,1660,0.9634674922600619,0.9373493975903614,0.9502290076335878
+visual_T100,44.0,val,outside_1s,2,press the start button on the coffee machine,1248,0.9162264150943397,0.9727564102564102,0.9436455499417022
+visual_T100,44.0,val,before_1s,0,pick up the mug from the cabinet,214,1.0,0.7990654205607477,0.8883116883116883
+visual_T100,44.0,val,before_1s,1,place the mug under the coffee machine dispenser,214,0.8036529680365296,0.822429906542056,0.812933025404157
+visual_T100,44.0,val,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,44.0,val,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,44.0,val,after_1s,1,place the mug under the coffee machine dispenser,231,0.8146718146718147,0.9134199134199135,0.8612244897959184
+visual_T100,44.0,val,after_1s,2,press the start button on the coffee machine,225,1.0,0.7822222222222223,0.8778054862842892
+visual_T100,44.0,test,all,0,pick up the mug from the cabinet,1879,0.9938375350140056,0.944119212346993,0.9683406113537117
+visual_T100,44.0,test,all,1,place the mug under the coffee machine dispenser,1999,0.9387331256490135,0.9044522261130565,0.9212738853503185
+visual_T100,44.0,test,all,2,press the start button on the coffee machine,1424,0.847894406033941,0.9473314606741573,0.8948590381426202
+visual_T100,44.0,test,within_1s,0,pick up the mug from the cabinet,224,0.945273631840796,0.8482142857142857,0.8941176470588236
+visual_T100,44.0,test,within_1s,1,place the mug under the coffee machine dispenser,459,0.8248945147679325,0.8518518518518519,0.8381564844587353
+visual_T100,44.0,test,within_1s,2,press the start button on the coffee machine,241,0.7670682730923695,0.7925311203319502,0.7795918367346939
+visual_T100,44.0,test,outside_1s,0,pick up the mug from the cabinet,1655,1.0,0.9570996978851963,0.9780796542142637
+visual_T100,44.0,test,outside_1s,1,place the mug under the coffee machine dispenser,1540,0.9758953168044077,0.9201298701298701,0.9471925133689839
+visual_T100,44.0,test,outside_1s,2,press the start button on the coffee machine,1183,0.8628912071535022,0.9788672865595942,0.9172277227722773
+visual_T100,44.0,test,before_1s,0,pick up the mug from the cabinet,224,1.0,0.8482142857142857,0.9178743961352657
+visual_T100,44.0,test,before_1s,1,place the mug under the coffee machine dispenser,224,0.8366336633663366,0.7544642857142857,0.7934272300469484
+visual_T100,44.0,test,before_1s,2,press the start button on the coffee machine,0,0.0,0.0,0.0
+visual_T100,44.0,test,after_1s,0,pick up the mug from the cabinet,0,0.0,0.0,0.0
+visual_T100,44.0,test,after_1s,1,place the mug under the coffee machine dispenser,235,0.8161764705882353,0.9446808510638298,0.8757396449704142
+visual_T100,44.0,test,after_1s,2,press the start button on the coffee machine,241,0.9896373056994818,0.7925311203319502,0.880184331797235

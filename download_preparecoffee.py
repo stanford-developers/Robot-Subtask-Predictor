@@ -152,11 +152,14 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent,
                         help="Directory for datasets and archives (default: script directory).")
     parser.add_argument("--check-only", action="store_true", help="Report availability without downloading or extracting.")
+    parser.add_argument("--splits", nargs="+", choices=DATASETS, default=list(DATASETS),
+                        help="Collections to download/check (default: both). Use --splits target for target only.")
     args = parser.parse_args()
     root = args.data_dir.expanduser().resolve()
     if not args.check_only:
         root.mkdir(parents=True, exist_ok=True)
-    available = [ensure_dataset(root, split, url, args.check_only) for split, url in DATASETS.items()]
+    available = [ensure_dataset(root, split, DATASETS[split], args.check_only)
+                 for split in dict.fromkeys(args.splits)]
     return 0 if all(available) else 1
 
 

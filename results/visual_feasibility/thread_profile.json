@@ -1,0 +1,29 @@
+[
+  {
+    "threads": 14,
+    "images": 96,
+    "seconds": 2.9443697999231517,
+    "images_per_second": 32.6046001431293,
+    "max_abs_difference": 0.0,
+    "exact_fraction": 1.0,
+    "allclose": true
+  },
+  {
+    "threads": 4,
+    "images": 96,
+    "seconds": 4.155840000137687,
+    "images_per_second": 23.100023099257776,
+    "max_abs_difference": 0.0,
+    "exact_fraction": 1.0,
+    "allclose": true
+  },
+  {
+    "threads": 1,
+    "images": 96,
+    "seconds": 16.15896079991944,
+    "images_per_second": 5.940976105374214,
+    "max_abs_difference": 0.0,
+    "exact_fraction": 1.0,
+    "allclose": true
+  }
+]

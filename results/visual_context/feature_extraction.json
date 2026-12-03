@@ -1,0 +1,25 @@
+{
+  "cache_key": "0175499eb9c3c340",
+  "spec": {
+    "format_version": 1,
+    "dataset_id": "preparecoffee_target",
+    "dataset_fingerprint": "f769a35b490d4a3724ddee47d061fcdd322efa5483e2edc280a966b4b9dccf1e",
+    "encoder": "ResNet18_Weights.IMAGENET1K_V1",
+    "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "camera_keys": [
+      "observation.images.robot0_agentview_left",
+      "observation.images.robot0_agentview_right",
+      "observation.images.robot0_eye_in_hand"
+    ],
+    "features_per_camera": 512,
+    "dtype": "float16",
+    "torch_version": "2.14.1+cpu",
+    "torchvision_version": "0.29.1"
+  },
+  "episodes": 514,
+  "frames": 279534,
+  "new_images": 830286,
+  "reused_episodes": 5,
+  "seconds": 20797.669535600115,
+  "final_batch_size": 16
+}

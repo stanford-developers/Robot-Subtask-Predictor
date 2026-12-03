@@ -1,0 +1,10 @@
+seed,window_frames,epochs_completed,selected_epoch,training_seconds,checkpoint
+42,1,14,9,188.40969219990075,runs\visual_context\seed42_T1\preparecoffee_target_20261202T150214_665136Z\best_model.pt
+42,10,12,7,227.26187940011732,runs\visual_context\seed42_T10\preparecoffee_target_20261202T150525_853429Z\best_model.pt
+42,100,15,10,786.1349327000789,runs\visual_context\seed42_T100\preparecoffee_target_20261202T150917_583541Z\best_model.pt
+43,1,15,10,200.15654310001992,runs\visual_context\seed43_T1\preparecoffee_target_20261202T152238_205497Z\best_model.pt
+43,10,15,10,265.2967514998745,runs\visual_context\seed43_T10\preparecoffee_target_20261202T152601_703060Z\best_model.pt
+43,100,14,9,730.3468126000371,runs\visual_context\seed43_T100\preparecoffee_target_20261202T153031_086465Z\best_model.pt
+44,1,18,13,238.5926275998354,runs\visual_context\seed44_T1\preparecoffee_target_20261202T154257_059953Z\best_model.pt
+44,10,9,4,160.02804909995757,runs\visual_context\seed44_T10\preparecoffee_target_20261202T154658_651885Z\best_model.pt
+44,100,20,18,1062.6467232999858,runs\visual_context\seed44_T100\preparecoffee_target_20261202T154943_406115Z\best_model.pt

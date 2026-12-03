@@ -1,0 +1,152 @@
+{
+  "checkpoint_inference": [
+    {
+      "tag": "seed42_T1",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed42_T1",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed42_T10",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed42_T10",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed42_T100",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed42_T100",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T1",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T1",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T10",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T10",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T100",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed43_T100",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T1",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T1",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T10",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T10",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T100",
+      "split": "val",
+      "rows": 5447,
+      "matched": true
+    },
+    {
+      "tag": "seed44_T100",
+      "split": "test",
+      "rows": 5302,
+      "matched": true
+    }
+  ],
+  "passed": true,
+  "video_headers_checked": 1542,
+  "encoder_causality": {
+    "passed": true,
+    "episode_id": 0,
+    "camera": "agentview_left",
+    "batch_size": 16,
+    "altered_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "current_frame": 0,
+    "max_abs_feature_difference": 0.0,
+    "batch_normalization_buffers_unchanged": true,
+    "all_encoder_parameters_frozen": true
+  },
+  "checkpoint_sha256": {
+    "runs\\visual_context\\seed42_T1\\preparecoffee_target_20261202T150214_665136Z\\best_model.pt": "b0c92ea1de329fb1ec2d9e7f96ed6b6a2952d546cfa37ced98915b418bf3e64a",
+    "runs\\visual_context\\seed42_T10\\preparecoffee_target_20261202T150525_853429Z\\best_model.pt": "126f50107000929e8cfd13bfa1da18444e81bfc7571895b2d3f4793fc67b4b7d",
+    "runs\\visual_context\\seed42_T100\\preparecoffee_target_20261202T150917_583541Z\\best_model.pt": "20a0b59f75e88bd29f195aef6a70ec61f1916a4f202b3ef6e75d21512a03b26e",
+    "runs\\visual_context\\seed43_T1\\preparecoffee_target_20261202T152238_205497Z\\best_model.pt": "503aaa10af8fd57157825a1b29af15dd259aa81fb38dc0b07b5c3f661879bcc5",
+    "runs\\visual_context\\seed43_T10\\preparecoffee_target_20261202T152601_703060Z\\best_model.pt": "a2242f09f9c8d06d9e6787b46a94b6c88c3ac41c656a4ef81b3127bb7a56abf7",
+    "runs\\visual_context\\seed43_T100\\preparecoffee_target_20261202T153031_086465Z\\best_model.pt": "22179e11de331b9725f6cfa8df97fb4609b56b8acd22628c99b4662667215e71",
+    "runs\\visual_context\\seed44_T1\\preparecoffee_target_20261202T154257_059953Z\\best_model.pt": "8603d5af82507eafb50ba9257ca8ec147cedeb217ea304be400de51ea359c7b5",
+    "runs\\visual_context\\seed44_T10\\preparecoffee_target_20261202T154658_651885Z\\best_model.pt": "3a1263c3149793caa07b5ab092b05e80a6e5fadc68b7fbaa64c315742d261abe",
+    "runs\\visual_context\\seed44_T100\\preparecoffee_target_20261202T154943_406115Z\\best_model.pt": "db1138aba6f61ee5ad498c4f2b330cd0909f4d40f587491388a903f2527819a9"
+  }
+}

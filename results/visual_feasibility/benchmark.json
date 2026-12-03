@@ -1,0 +1,285 @@
+{
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "threads": 14,
+  "interop_threads": 14,
+  "mkldnn": true,
+  "image_batch_size": 16,
+  "selection": "training-only length ranks at 10,30,50,70,90 percent",
+  "memory_measurement": "Windows process working set and private commit sampled every 0.2s; peak working set also lifetime high-water mark",
+  "episodes": [
+    {
+      "episode_id": 365,
+      "frames": 411,
+      "camera_images": 1233,
+      "valid_cache": true,
+      "feature_file_bytes": 1262720,
+      "wall_seconds": 59.04936169995926,
+      "cpu_seconds": 216.71875,
+      "average_busy_cpu_cores": 3.6701285799021517,
+      "sampled_peak_rss_bytes": 595378176,
+      "sampled_peak_private_commit_bytes": 1217880064,
+      "initial_memory": {
+        "rss_bytes": 413016064,
+        "lifetime_peak_rss_bytes": 533028864,
+        "private_commit_bytes": 972673024
+      },
+      "final_memory": {
+        "rss_bytes": 431255552,
+        "lifetime_peak_rss_bytes": 596135936,
+        "private_commit_bytes": 1018806272
+      },
+      "images_per_second": 20.88083536389608,
+      "timesteps_per_second": 6.960278454632026
+    },
+    {
+      "episode_id": 396,
+      "frames": 480,
+      "camera_images": 1440,
+      "valid_cache": true,
+      "feature_file_bytes": 1474688,
+      "wall_seconds": 36.03945120004937,
+      "cpu_seconds": 286.328125,
+      "average_busy_cpu_cores": 7.944852528709087,
+      "sampled_peak_rss_bytes": 597508096,
+      "sampled_peak_private_commit_bytes": 1218228224,
+      "initial_memory": {
+        "rss_bytes": 431247360,
+        "lifetime_peak_rss_bytes": 596135936,
+        "private_commit_bytes": 1018773504
+      },
+      "final_memory": {
+        "rss_bytes": 263192576,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1023029248
+      },
+      "images_per_second": 39.95621331764418,
+      "timesteps_per_second": 13.318737772548058
+    },
+    {
+      "episode_id": 191,
+      "frames": 526,
+      "camera_images": 1578,
+      "valid_cache": true,
+      "feature_file_bytes": 1616000,
+      "wall_seconds": 53.76050000009127,
+      "cpu_seconds": 280.375,
+      "average_busy_cpu_cores": 5.215260274728174,
+      "sampled_peak_rss_bytes": 428720128,
+      "sampled_peak_private_commit_bytes": 1225256960,
+      "initial_memory": {
+        "rss_bytes": 263229440,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1022992384
+      },
+      "final_memory": {
+        "rss_bytes": 114458624,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1025560576
+      },
+      "images_per_second": 29.352405576535208,
+      "timesteps_per_second": 9.784135192178402
+    },
+    {
+      "episode_id": 71,
+      "frames": 606,
+      "camera_images": 1818,
+      "valid_cache": true,
+      "feature_file_bytes": 1861760,
+      "wall_seconds": 51.71153420000337,
+      "cpu_seconds": 324.90625,
+      "average_busy_cpu_cores": 6.283051837978128,
+      "sampled_peak_rss_bytes": 276455424,
+      "sampled_peak_private_commit_bytes": 1225560064,
+      "initial_memory": {
+        "rss_bytes": 114520064,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1025523712
+      },
+      "final_memory": {
+        "rss_bytes": 102780928,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1031610368
+      },
+      "images_per_second": 35.15656667560023,
+      "timesteps_per_second": 11.71885555853341
+    },
+    {
+      "episode_id": 14,
+      "frames": 749,
+      "camera_images": 2247,
+      "valid_cache": true,
+      "feature_file_bytes": 2301056,
+      "wall_seconds": 101.87274270015769,
+      "cpu_seconds": 368.859375,
+      "average_busy_cpu_cores": 3.6207857491936264,
+      "sampled_peak_rss_bytes": 268169216,
+      "sampled_peak_private_commit_bytes": 1232183296,
+      "initial_memory": {
+        "rss_bytes": 103796736,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1032515584
+      },
+      "final_memory": {
+        "rss_bytes": 107126784,
+        "lifetime_peak_rss_bytes": 600129536,
+        "private_commit_bytes": 1037979648
+      },
+      "images_per_second": 22.0569304452085,
+      "timesteps_per_second": 7.352310148402833
+    }
+  ],
+  "gru": [
+    {
+      "window_frames": 1,
+      "hidden_size": 32,
+      "num_layers": 1,
+      "dropout": 0.5,
+      "batch_size": 64,
+      "probe_samples": 320,
+      "optimizer_batches": 5,
+      "eval_batches": 5,
+      "parameters": 153891,
+      "training": {
+        "wall_seconds": 0.4505417998880148,
+        "cpu_seconds": 1.671875,
+        "average_busy_cpu_cores": 3.710809963505175,
+        "sampled_peak_rss_bytes": 284131328,
+        "sampled_peak_private_commit_bytes": 1121374208,
+        "initial_memory": {
+          "rss_bytes": 270999552,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1047162880
+        },
+        "final_memory": {
+          "rss_bytes": 284131328,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1121361920
+        }
+      },
+      "evaluation": {
+        "wall_seconds": 0.07390189985744655,
+        "cpu_seconds": 0.421875,
+        "average_busy_cpu_cores": 5.708581251818667,
+        "sampled_peak_rss_bytes": 284270592,
+        "sampled_peak_private_commit_bytes": 1121361920,
+        "initial_memory": {
+          "rss_bytes": 284131328,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1121361920
+        },
+        "final_memory": {
+          "rss_bytes": 284270592,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1121361920
+        }
+      },
+      "input_batch_bytes": 393216,
+      "estimated_train_plus_validation_seconds_per_epoch": 22.900850613756482,
+      "estimated_20_epoch_seconds": 458.0170122751297,
+      "estimated_final_test_seconds": 1.2244621032630676
+    },
+    {
+      "window_frames": 100,
+      "hidden_size": 32,
+      "num_layers": 1,
+      "dropout": 0.5,
+      "batch_size": 64,
+      "probe_samples": 320,
+      "optimizer_batches": 5,
+      "eval_batches": 5,
+      "parameters": 153891,
+      "training": {
+        "wall_seconds": 1.0728106000460684,
+        "cpu_seconds": 6.71875,
+        "average_busy_cpu_cores": 6.262755047080524,
+        "sampled_peak_rss_bytes": 431222784,
+        "sampled_peak_private_commit_bytes": 1451024384,
+        "initial_memory": {
+          "rss_bytes": 282558464,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1121185792
+        },
+        "final_memory": {
+          "rss_bytes": 423530496,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1439748096
+        }
+      },
+      "evaluation": {
+        "wall_seconds": 0.45988019998185337,
+        "cpu_seconds": 2.921875,
+        "average_busy_cpu_cores": 6.353556861363668,
+        "sampled_peak_rss_bytes": 447307776,
+        "sampled_peak_private_commit_bytes": 1439748096,
+        "initial_memory": {
+          "rss_bytes": 423530496,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1439748096
+        },
+        "final_memory": {
+          "rss_bytes": 429215744,
+          "lifetime_peak_rss_bytes": 600129536,
+          "private_commit_bytes": 1412382720
+        }
+      },
+      "input_batch_bytes": 39321600,
+      "estimated_train_plus_validation_seconds_per_epoch": 59.36316247877912,
+      "estimated_20_epoch_seconds": 1187.2632495755824,
+      "estimated_final_test_seconds": 7.619640063449333
+    }
+  ],
+  "selected_episode_ids": [
+    365,
+    396,
+    191,
+    71,
+    14
+  ],
+  "preexisting_feature_arrays": [],
+  "encoder_setup_and_synthetic_warmup": {
+    "wall_seconds": 3.7595848999917507,
+    "cpu_seconds": 1.828125,
+    "average_busy_cpu_cores": 0.48625713971880546,
+    "sampled_peak_rss_bytes": 528441344,
+    "sampled_peak_private_commit_bytes": 1111543808,
+    "initial_memory": {
+      "rss_bytes": 359780352,
+      "lifetime_peak_rss_bytes": 359780352,
+      "private_commit_bytes": 906715136
+    },
+    "final_memory": {
+      "rss_bytes": 412712960,
+      "lifetime_peak_rss_bytes": 533028864,
+      "private_commit_bytes": 972537856
+    }
+  },
+  "cache_directory": "feature_cache\\preparecoffee_target\\0175499eb9c3c340",
+  "cache_spec": {
+    "format_version": 1,
+    "dataset_id": "preparecoffee_target",
+    "dataset_fingerprint": "f769a35b490d4a3724ddee47d061fcdd322efa5483e2edc280a966b4b9dccf1e",
+    "encoder": "ResNet18_Weights.IMAGENET1K_V1",
+    "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "camera_keys": [
+      "observation.images.robot0_agentview_left",
+      "observation.images.robot0_agentview_right",
+      "observation.images.robot0_eye_in_hand"
+    ],
+    "features_per_camera": 512,
+    "dtype": "float16",
+    "torch_version": "2.14.1+cpu",
+    "torchvision_version": "0.29.1"
+  },
+  "extraction_summary": {
+    "images": 8316,
+    "wall_seconds": 302.43358980026096,
+    "images_per_second": 27.496945711262473,
+    "total_collection_images": 838602,
+    "full_collection_seconds": 30498.00544416528,
+    "full_collection_seconds_at_fastest_episode": 20988.02489948875,
+    "full_collection_seconds_at_slowest_episode": 40161.32426626864,
+    "full_feature_array_bytes": 858728448,
+    "sampled_peak_rss_bytes": 597508096
+  }
+}

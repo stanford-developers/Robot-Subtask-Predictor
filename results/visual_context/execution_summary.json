@@ -1,0 +1,33 @@
+{
+  "runner_start_utc": "2026-12-02T09:15:32.911959+00:00",
+  "runner_finished_utc": "2026-12-02T16:07:42.875243+00:00",
+  "verification_finished_utc": "2026-12-02T16:30:15.352035+00:00",
+  "runner_wall_seconds": 24729.99288919987,
+  "postprocessing_seconds": 1352.476792,
+  "total_from_runner_start_seconds": 26082.440076,
+  "feature_extraction_seconds": 20797.669535600115,
+  "training_seconds": 3858.8740114998072,
+  "completed_visual_runs": 9,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "window_frames": [
+    1,
+    10,
+    100
+  ],
+  "feature_episodes": 514,
+  "newly_encoded_images": 830286,
+  "reused_feature_episodes": 5,
+  "extraction_failures": 0,
+  "extraction_attempts_max": 1,
+  "minimum_recorded_available_ram_bytes": 761278464,
+  "tests_passed": 26,
+  "tests_skipped": 0,
+  "independently_reproduced_prediction_rows": 96741,
+  "baseline_files_unchanged": true,
+  "git_policy": "Local commits only; no push/merge/remote mutation",
+  "final_audit_source": "inference_audit.json and test_results.txt"
+}
