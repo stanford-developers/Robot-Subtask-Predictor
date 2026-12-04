@@ -2,9 +2,9 @@
 numpy==2.4.6
 pandas==3.0.6
 pyarrow==26.0.0
-torch==2.14.1
+torch==2.13.0
 torchvision==0.29.1
 opencv-python==5.0.0.93
 matplotlib==3.11.2
 tqdm==4.70.1
-pillow==12.3.0
+pillow==13.0.0
