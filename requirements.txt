@@ -1,9 +1,9 @@
-torch==2.8.0
+torch==2.13.0
 torchvision==0.23.0
 numpy>=1.26,<3
 pandas>=2.2,<3
 pyarrow>=16
-pillow>=10
+pillow>=13.0.0
 opencv-python-headless>=4.10
 tqdm>=4.66
 matplotlib>=3.8
