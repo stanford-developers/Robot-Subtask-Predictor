@@ -1,0 +1,100 @@
+[
+  {
+    "dataset": "pretrain",
+    "stride": 0.5,
+    "window": 0.5,
+    "run": "multi_compositetasks_pretrain_.5Window_.5Stride",
+    "selected_epoch": 15
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 0.5,
+    "window": 2.0,
+    "run": "multi_compositetasks_pretrain_2Window_.5Stride",
+    "selected_epoch": 14
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 0.5,
+    "window": 5.0,
+    "run": "multi_compositetasks_pretrain_5Window_.5Stride",
+    "selected_epoch": 8
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 0.5,
+    "window": 8.0,
+    "run": "multi_compositetasks_pretrain_20261203T213408_536544Z",
+    "selected_epoch": 13
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 2.0,
+    "window": 2.0,
+    "run": "multi_compositetasks_pretrain_2Window_2Stride",
+    "selected_epoch": 20
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 5.0,
+    "window": 5.0,
+    "run": "multi_compositetasks_pretrain_5Window_5Stride",
+    "selected_epoch": 20
+  },
+  {
+    "dataset": "pretrain",
+    "stride": 8.0,
+    "window": 8.0,
+    "run": "multi_compositetasks_pretrain_8Window_8Stride",
+    "selected_epoch": 20
+  },
+  {
+    "dataset": "target",
+    "stride": 0.5,
+    "window": 0.5,
+    "run": "compositetasks_target_.5Window_.5Stride",
+    "selected_epoch": 5
+  },
+  {
+    "dataset": "target",
+    "stride": 0.5,
+    "window": 2.0,
+    "run": "compositetasks_target_2Window.5Stride",
+    "selected_epoch": 5
+  },
+  {
+    "dataset": "target",
+    "stride": 0.5,
+    "window": 5.0,
+    "run": "compositetasks_target_5Window_.5Stride",
+    "selected_epoch": 2
+  },
+  {
+    "dataset": "target",
+    "stride": 0.5,
+    "window": 8.0,
+    "run": "compositetasks_target_8Window_.5Stride",
+    "selected_epoch": 8
+  },
+  {
+    "dataset": "target",
+    "stride": 2.0,
+    "window": 2.0,
+    "run": "compositetasks_target_2Window_2Stride",
+    "selected_epoch": 10
+  },
+  {
+    "dataset": "target",
+    "stride": 5.0,
+    "window": 5.0,
+    "run": "compositetasks_target_5Window_5Stride",
+    "selected_epoch": 13
+  },
+  {
+    "dataset": "target",
+    "stride": 8.0,
+    "window": 8.0,
+    "run": "compositetasks_target_8Window_8Stride",
+    "selected_epoch": 17
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "seed": 721,
+  "selection": {
+    "pretrain": [
+      {
+        "local_episode_id": "30",
+        "n_frames": "894",
+        "layout_id": "16",
+        "style_id": "58"
+      },
+      {
+        "local_episode_id": "11",
+        "n_frames": "863",
+        "layout_id": "18",
+        "style_id": "33"
+      },
+      {
+        "local_episode_id": "5",
+        "n_frames": "529",
+        "layout_id": "50",
+        "style_id": "53"
+      },
+      {
+        "local_episode_id": "86",
+        "n_frames": "1111",
+        "layout_id": "37",
+        "style_id": "47"
+      },
+      {
+        "local_episode_id": "69",
+        "n_frames": "634",
+        "layout_id": "18",
+        "style_id": "13"
+      },
+      {
+        "local_episode_id": "94",
+        "n_frames": "719",
+        "layout_id": "48",
+        "style_id": "59"
+      },
+      {
+        "local_episode_id": "6",
+        "n_frames": "527",
+        "layout_id": "13",
+        "style_id": "19"
+      },
+      {
+        "local_episode_id": "79",
+        "n_frames": "815",
+        "layout_id": "20",
+        "style_id": "11"
+      },
+      {
+        "local_episode_id": "93",
+        "n_frames": "773",
+        "layout_id": "31",
+        "style_id": "25"
+      },
+      {
+        "local_episode_id": "59",
+        "n_frames": "630",
+        "layout_id": "33",
+        "style_id": "11"
+      },
+      {
+        "local_episode_id": "38",
+        "n_frames": "809",
+        "layout_id": "41",
+        "style_id": "19"
+      },
+      {
+        "local_episode_id": "96",
+        "n_frames": "855",
+        "layout_id": "33",
+        "style_id": "49"
+      },
+      {
+        "local_episode_id": "53",
+        "n_frames": "699",
+        "layout_id": "31",
+        "style_id": "21"
+      },
+      {
+        "local_episode_id": "89",
+        "n_frames": "616",
+        "layout_id": "48",
+        "style_id": "52"
+      },
+      {
+        "local_episode_id": "10",
+        "n_frames": "948",
+        "layout_id": "41",
+        "style_id": "19"
+      }
+    ],
+    "target": [
+      {
+        "local_episode_id": "16",
+        "n_frames": "495",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "78",
+        "n_frames": "385",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "400",
+        "n_frames": "535",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "183",
+        "n_frames": "488",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "117",
+        "n_frames": "340",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "423",
+        "n_frames": "438",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "368",
+        "n_frames": "563",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "279",
+        "n_frames": "464",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "128",
+        "n_frames": "625",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "112",
+        "n_frames": "369",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "295",
+        "n_frames": "609",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "47",
+        "n_frames": "324",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "88",
+        "n_frames": "476",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "449",
+        "n_frames": "664",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "113",
+        "n_frames": "437",
+        "layout_id": "9",
+        "style_id": "9"
+      },
+      {
+        "local_episode_id": "438",
+        "n_frames": "579",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "333",
+        "n_frames": "569",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "171",
+        "n_frames": "559",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "393",
+        "n_frames": "409",
+        "layout_id": "10",
+        "style_id": "10"
+      },
+      {
+        "local_episode_id": "50",
+        "n_frames": "448",
+        "layout_id": "10",
+        "style_id": "10"
+      }
+    ]
+  },
+  "eligible": {
+    "pretrain": 15,
+    "target": 111
+  }
+}
